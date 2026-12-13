@@ -63,18 +63,18 @@
             z-index: 8;
         }
 
-        /* Dezenter Querformat-Hinweis im Hochformat (seitlich unten rechts, nicht-blockierend) */
+        /* Dezenter Querformat-Hinweis im Hochformat */
         #portraitHint {
             display: none;
             position: absolute;
-            bottom: calc(102px + env(safe-area-inset-bottom, 0px));
-            right: calc(12px + env(safe-area-inset-right, 0px));
+            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+            right: calc(10px + env(safe-area-inset-right, 0px));
             background: rgba(15, 23, 42, 0.9);
             border: 1.5px solid #facc15;
             color: #facc15;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             font-weight: 800;
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 999px;
             z-index: 16;
             pointer-events: none;
@@ -88,48 +88,48 @@
             }
         }
 
-        /* Oberes HUD (mit Safe-Area-Insets für Notch/Kamera-Aussparung) */
+        /* Schlankes, kompaktes oberes HUD */
         .hud-top {
             position: absolute;
-            top: calc(8px + env(safe-area-inset-top, 0px));
-            left: calc(12px + env(safe-area-inset-left, 0px));
-            right: calc(12px + env(safe-area-inset-right, 0px));
+            top: calc(5px + env(safe-area-inset-top, 0px));
+            left: calc(8px + env(safe-area-inset-left, 0px));
+            right: calc(8px + env(safe-area-inset-right, 0px));
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 8px;
+            gap: 6px;
             pointer-events: none;
             z-index: 12;
         }
 
         .hud-panel {
-            background: rgba(15, 23, 42, 0.86);
-            backdrop-filter: blur(6px);
-            border: 1.5px solid rgba(248, 250, 252, 0.16);
-            border-radius: 12px;
-            padding: 5px 11px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(248, 250, 252, 0.16);
+            border-radius: 9px;
+            padding: 3px 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
         }
 
         .hud-stats {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            min-width: 152px;
+            gap: 2px;
+            min-width: 118px;
         }
 
         .hp-row {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.75rem;
+            gap: 4px;
+            font-size: 0.65rem;
             font-weight: 800;
             color: #fca5a5;
         }
 
         .hp-track {
             flex: 1;
-            height: 8px;
+            height: 6px;
             background: #1e293b;
             border-radius: 999px;
             overflow: hidden;
@@ -147,8 +147,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            font-size: 0.74rem;
+            gap: 7px;
+            font-size: 0.64rem;
             font-weight: 700;
             color: #e2e8f0;
         }
@@ -160,25 +160,27 @@
 
         .hud-center-info {
             text-align: center;
-            padding: 4px 12px;
+            padding: 3px 9px;
         }
 
         .wave-tag {
             font-family: 'Black Ops One', sans-serif;
-            font-size: 0.92rem;
-            letter-spacing: 1px;
+            font-size: 0.78rem;
+            letter-spacing: 0.8px;
             color: #f8fafc;
+            line-height: 1.1;
         }
 
         .wave-tag.rage {
             color: #ff4757;
-            text-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+            text-shadow: 0 0 8px rgba(255, 71, 87, 0.8);
         }
 
         .kills-tag {
-            font-size: 0.68rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #94a3b8;
+            line-height: 1.15;
         }
 
         .hud-diff-pill {
@@ -188,24 +190,24 @@
 
         .hud-right-btns {
             display: flex;
-            gap: 7px;
+            gap: 5px;
             pointer-events: auto;
         }
 
         .icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 11px;
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            background: rgba(30, 41, 59, 0.9);
+            width: 31px;
+            height: 31px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(30, 41, 59, 0.88);
             color: #f8fafc;
-            font-size: 1.05rem;
+            font-size: 0.88rem;
             font-weight: 800;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
         }
 
         .icon-btn.fs-active {
@@ -217,17 +219,17 @@
             transform: scale(0.94);
         }
 
-        /* Kompakter Boss-HP-Balken oben links unter der HUD-Leiste (Horizont bleibt komplett frei!) */
+        /* Kompakter Boss-HP-Balken oben links unter der schlanken HUD-Leiste */
         #bossHudWrap {
             position: absolute;
-            top: calc(56px + env(safe-area-inset-top, 0px));
-            left: calc(12px + env(safe-area-inset-left, 0px));
-            width: min(320px, 46vw);
-            background: linear-gradient(180deg, rgba(32, 10, 16, 0.9) 0%, rgba(12, 6, 10, 0.92) 100%);
-            border: 1.5px solid #ff2e43;
-            border-radius: 9px;
-            padding: 3px 9px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8), 0 0 10px rgba(255, 46, 67, 0.35);
+            top: calc(41px + env(safe-area-inset-top, 0px));
+            left: calc(8px + env(safe-area-inset-left, 0px));
+            width: min(245px, 40vw);
+            background: linear-gradient(180deg, rgba(32, 10, 16, 0.88) 0%, rgba(12, 6, 10, 0.9) 100%);
+            border: 1px solid #ff2e43;
+            border-radius: 7px;
+            padding: 2px 7px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
             pointer-events: none;
             z-index: 13;
             display: none;
@@ -241,10 +243,10 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
             font-family: 'Black Ops One', sans-serif;
-            font-size: 0.7rem;
-            letter-spacing: 0.5px;
+            font-size: 0.62rem;
+            letter-spacing: 0.4px;
             color: #ff4757;
             margin-bottom: 2px;
             white-space: nowrap;
@@ -258,7 +260,7 @@
 
         .boss-hp-track {
             width: 100%;
-            height: 6px;
+            height: 5px;
             background: #1e1318;
             border-radius: 999px;
             overflow: hidden;
@@ -272,17 +274,17 @@
             transition: width 0.08s linear;
         }
 
-        /* Spezialwaffen-Countdown links unter der HUD-Leiste (oder direkt unter dem Boss-Balken) */
+        /* Spezialwaffen-Countdown links unter der HUD-Leiste */
         #bonusTimerWrap {
             position: absolute;
-            top: calc(56px + env(safe-area-inset-top, 0px));
-            left: calc(12px + env(safe-area-inset-left, 0px));
-            width: min(240px, 42vw);
-            background: rgba(15, 23, 42, 0.88);
-            border: 1.5px solid #facc15;
-            border-radius: 9px;
-            padding: 3px 9px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+            top: calc(41px + env(safe-area-inset-top, 0px));
+            left: calc(8px + env(safe-area-inset-left, 0px));
+            width: min(195px, 36vw);
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid #facc15;
+            border-radius: 7px;
+            padding: 2px 7px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
             pointer-events: none;
             z-index: 13;
             display: none;
@@ -293,14 +295,14 @@
         }
 
         #bonusTimerWrap.below-boss {
-            top: calc(90px + env(safe-area-inset-top, 0px));
+            top: calc(68px + env(safe-area-inset-top, 0px));
         }
 
         .bonus-timer-header {
             display: flex;
             justify-content: space-between;
-            gap: 6px;
-            font-size: 0.68rem;
+            gap: 4px;
+            font-size: 0.6rem;
             font-weight: 800;
             color: #facc15;
             margin-bottom: 2px;
@@ -309,7 +311,7 @@
 
         .bonus-timer-track {
             width: 100%;
-            height: 5px;
+            height: 4px;
             background: #1e293b;
             border-radius: 999px;
             overflow: hidden;
@@ -322,29 +324,29 @@
             transition: width 0.05s linear;
         }
 
-        /* Kompaktes Side-Badge am äußeren rechten Rand (Bildmitte & Horizont bleiben 100 % frei!) */
+        /* Kompaktes Side-Badge am äußeren rechten Rand */
         #waveBanner {
             position: absolute;
-            top: calc(64px + env(safe-area-inset-top, 0px));
-            right: calc(12px + env(safe-area-inset-right, 0px));
-            max-width: 210px;
+            top: calc(42px + env(safe-area-inset-top, 0px));
+            right: calc(8px + env(safe-area-inset-right, 0px));
+            max-width: 170px;
             font-family: 'Black Ops One', sans-serif;
-            font-size: 0.74rem;
-            letter-spacing: 0.6px;
-            line-height: 1.25;
+            font-size: 0.64rem;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
             color: #facc15;
             text-align: right;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-            background: rgba(15, 23, 42, 0.84);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+            background: rgba(15, 23, 42, 0.82);
             backdrop-filter: blur(4px);
-            border: 1.5px solid rgba(250, 204, 21, 0.6);
-            border-right-width: 4px;
-            border-radius: 10px;
-            padding: 5px 10px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(250, 204, 21, 0.55);
+            border-right-width: 3px;
+            border-radius: 8px;
+            padding: 3px 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
             pointer-events: none;
             opacity: 0;
-            transform: translateX(26px);
+            transform: translateX(20px);
             transition: opacity 0.14s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 14;
             word-wrap: break-word;
@@ -355,12 +357,12 @@
             transform: translateX(0);
         }
 
-        /* Unteres HUD: Munition/Trackpad-Hinweis links & Zwei-Daumen-Steuerung rechts */
+        /* Unteres HUD: Kompakte Munition links & Zwei-Daumen-Steuerung rechts */
         .hud-bottom {
             position: absolute;
-            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-            left: calc(14px + env(safe-area-inset-left, 0px));
-            right: calc(14px + env(safe-area-inset-right, 0px));
+            bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+            left: calc(10px + env(safe-area-inset-left, 0px));
+            right: calc(10px + env(safe-area-inset-right, 0px));
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
@@ -371,55 +373,55 @@
         .bottom-left-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             align-items: flex-start;
         }
 
         .trackpad-badge {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px dashed rgba(148, 163, 184, 0.45);
-            border-radius: 10px;
-            padding: 4px 9px;
-            font-size: 0.68rem;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px dashed rgba(148, 163, 184, 0.4);
+            border-radius: 8px;
+            padding: 2px 7px;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #cbd5e1;
         }
 
         .ammo-panel {
-            background: rgba(15, 23, 42, 0.88);
-            border: 1.5px solid rgba(248, 250, 252, 0.18);
-            border-radius: 14px;
-            padding: 7px 11px;
-            min-width: 158px;
+            background: rgba(15, 23, 42, 0.86);
+            border: 1px solid rgba(248, 250, 252, 0.16);
+            border-radius: 10px;
+            padding: 5px 8px;
+            min-width: 128px;
         }
 
         .weapon-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            font-size: 0.72rem;
+            gap: 6px;
+            font-size: 0.62rem;
             font-weight: 800;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
             color: #facc15;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .shells-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 3px;
+            gap: 2.5px;
             align-items: center;
-            min-height: 20px;
-            max-width: 185px;
+            min-height: 15px;
+            max-width: 155px;
         }
 
         .shell-icon {
-            width: 9px;
-            height: 18px;
-            border-radius: 3px 3px 2px 2px;
+            width: 7px;
+            height: 14px;
+            border-radius: 2px;
             background: linear-gradient(180deg, #dc2626 0%, #dc2626 72%, #eab308 72%, #eab308 100%);
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.32);
             transition: transform 0.1s ease, opacity 0.1s ease;
         }
 
@@ -432,12 +434,12 @@
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 2px;
         }
 
         .gatling-bar-track {
             width: 100%;
-            height: 10px;
+            height: 8px;
             background: #1e293b;
             border-radius: 999px;
             overflow: hidden;
@@ -454,22 +456,22 @@
         .action-btns-right {
             display: flex;
             align-items: flex-end;
-            gap: 10px;
+            gap: 8px;
             pointer-events: auto;
         }
 
         .reload-btn {
-            height: 58px;
-            padding: 0 16px;
-            border-radius: 18px;
-            border: 2.5px solid #facc15;
+            height: 52px;
+            padding: 0 13px;
+            border-radius: 15px;
+            border: 2px solid #facc15;
             background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
             color: #facc15;
             font-family: 'Black Ops One', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 0.8px;
+            font-size: 0.8rem;
+            letter-spacing: 0.6px;
             cursor: pointer;
-            box-shadow: 0 5px 0 #0f172a, 0 8px 18px rgba(0, 0, 0, 0.65);
+            box-shadow: 0 4px 0 #0f172a, 0 6px 14px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -490,27 +492,27 @@
         }
 
         .fire-btn {
-            width: 82px;
-            height: 82px;
+            width: 76px;
+            height: 76px;
             border-radius: 50%;
-            border: 3px solid #fecaca;
+            border: 2.5px solid #fecaca;
             background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 75%, #7f1d1d 100%);
             color: #ffffff;
             font-family: 'Black Ops One', sans-serif;
-            font-size: 0.98rem;
-            letter-spacing: 1px;
+            font-size: 0.9rem;
+            letter-spacing: 0.8px;
             cursor: pointer;
-            box-shadow: 0 6px 0 #450a0a, 0 10px 24px rgba(220, 38, 38, 0.55);
+            box-shadow: 0 5px 0 #450a0a, 0 8px 20px rgba(220, 38, 38, 0.55);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 2px;
+            gap: 1px;
         }
 
         .fire-btn:active, .fire-btn.firing {
             transform: translateY(4px) scale(0.96);
-            box-shadow: 0 2px 0 #450a0a, 0 4px 14px rgba(220, 38, 38, 0.8);
+            box-shadow: 0 2px 0 #450a0a, 0 4px 12px rgba(220, 38, 38, 0.8);
             background: radial-gradient(circle at 35% 30%, #f87171 0%, #dc2626 75%, #991b1b 100%);
         }
 
@@ -759,7 +761,7 @@
     <div id="hurtVignette"></div>
     <div id="portraitHint">📱 Handy quer halten!</div>
 
-    <!-- Oberes HUD -->
+    <!-- Kompaktes oberes HUD -->
     <div class="hud-top">
         <div class="hud-panel hud-stats">
             <div class="hp-row">
@@ -789,17 +791,17 @@
     <div id="bossHudWrap">
         <div class="boss-hud-header">
             <span id="bossNameLabel">💀 DER SCHLÄCHTER</span>
-            <span id="bossHpLabel">560 / 560</span>
+            <span id="bossHpLabel">560/560</span>
         </div>
         <div class="boss-hp-track">
             <div id="bossHpFill"></div>
         </div>
     </div>
 
-    <!-- Spezialwaffen-Countdown oben links unter der HUD-Leiste -->
+    <!-- Spezialwaffen-Countdown links unter der HUD-Leiste -->
     <div id="bonusTimerWrap">
         <div class="bonus-timer-header">
-            <span id="bonusWeaponLabel">🔥 M134 GATLING GUN</span>
+            <span id="bonusWeaponLabel">🔥 M134 GATLING</span>
             <span id="bonusTimerText">22.0s</span>
         </div>
         <div class="bonus-timer-track">
@@ -807,13 +809,13 @@
         </div>
     </div>
 
-    <!-- Side-Badge am äußeren rechten Rand (Horizont & Bildmitte bleiben 100 % frei!) -->
+    <!-- Side-Badge am äußeren rechten Rand -->
     <div id="waveBanner">WELLE 1</div>
 
-    <!-- Unteres HUD: Munition links & Zwei-Daumen-Steuerung rechts -->
+    <!-- Unteres HUD: Kompakte Munition links & Zwei-Daumen-Steuerung rechts -->
     <div class="hud-bottom">
         <div class="bottom-left-group">
-            <div class="trackpad-badge">🕹️ Links wischen = Fadenkreuz steuern</div>
+            <div class="trackpad-badge">🕹️ Links wischen = Zielen</div>
             <div class="ammo-panel">
                 <div class="weapon-title">
                     <span id="weaponTitle">12-GAUGE PUMPGUN</span>
@@ -837,12 +839,12 @@
                 <span class="sub-logo">PUMP-ACTION <span class="big-two">2</span></span>
             </div>
             <div class="dev-badge">Entwickelt von Michael Willert</div>
-            <p>Querformat-Action im Vollbild mit Zwei-Daumen-Steuerung: Steuere links das Fadenkreuz, ohne Zombies zu verdecken, und feuere rechts mit Pumpgun, Doppel-Pumpgun oder Gatling Gun!</p>
+            <p>Querformat-Action im Vollbild mit empfindlichem Linke-Hand-Trackpad: Kleine Daumenbewegungen genügen, um das Fadenkreuz blitzschnell über die gesamte Bildschirmbreite zu schwenken!</p>
 
             <div class="controls-box">
                 <div class="control-item">
-                    <strong>🕹️ Linker Daumen (Trackpad)</strong>
-                    Links ziehen = freies Zielen ohne Verdecken!
+                    <strong>🕹️ Linker Daumen (Hohe Empfindlichkeit)</strong>
+                    Kleine Bewegung = schneller Schwenk von links nach rechts!
                 </div>
                 <div class="control-item">
                     <strong>🔥 Rechter Daumen (FEUER)</strong>
@@ -944,7 +946,7 @@
  */
 
 // ============================================================================
-// 1. WEB AUDIO API SOUND-SYNTHESIZER (Pumpgun, RATSCH-RATSCH, Gatling, Box-Reload & Bosse)
+// 1. WEB AUDIO API SOUND-SYNTHESIZER
 // ============================================================================
 class CombatAudio {
     constructor() {
@@ -1353,7 +1355,7 @@ class CombatAudio {
 }
 
 // ============================================================================
-// 2. VOLLBILD-API & ORIENTATION LOCK (NUTZT DEN GESAMTEN HANDY-BILDSCHIRM)
+// 2. VOLLBILD-API & ORIENTATION LOCK
 // ============================================================================
 const gameContainer = document.getElementById('game-container');
 const fullscreenBtn = document.getElementById('fullscreenBtn');
@@ -1465,7 +1467,6 @@ const pauseScreen = document.getElementById('pauseScreen');
 const gameOverScreen = document.getElementById('gameOverScreen');
 const diffDescText = document.getElementById('diffDescText');
 
-// Schwierigkeitsstufen 1 bis 5
 const DIFFICULTY_LEVELS = {
     1: {
         level: 1,
@@ -1548,7 +1549,6 @@ let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
 const BONUS_DURATION = 22.0;
 
-// Exakt die 3 gewünschten Waffen – jede mit eigenem Magazin und Nachlade-Mechanik!
 const WEAPONS = {
     pumpgun: {
         name: '12-GAUGE PUMPGUN',
@@ -1666,6 +1666,10 @@ const crosshair = {
     hitCrit: false
 };
 
+// Hohe Empfindlichkeit auf dem linken Touch-Trackpad für mühelose Schwenks von ganz links nach ganz rechts
+const AIM_SENSITIVITY_X = 2.6;
+const AIM_SENSITIVITY_Y = 2.3;
+
 const aimPad = {
     activeTouchId: null,
     lastX: 0,
@@ -1758,8 +1762,8 @@ function resizeCanvas() {
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    crosshair.x = Math.max(30, Math.min(width - 30, crosshair.x || width * 0.5));
-    crosshair.y = Math.max(40, Math.min(height - 60, crosshair.y || height * 0.46));
+    crosshair.x = Math.max(24, Math.min(width - 24, crosshair.x || width * 0.5));
+    crosshair.y = Math.max(32, Math.min(height - 48, crosshair.y || height * 0.46));
 }
 
 window.addEventListener('resize', resizeCanvas);
@@ -1783,7 +1787,7 @@ function project3D(worldX, z) {
 }
 
 // ============================================================================
-// 6. SEITLICHE SIDE-BADGES & KOMPAKTE LINKS-HUD (HORIZONT BLEIBT 100 % FREI!)
+// 6. SEITLICHE SIDE-BADGES & KOMPAKTE LINKS-HUD
 // ============================================================================
 function showWaveBanner(text, color = '#facc15') {
     waveBanner.textContent = text;
@@ -2460,11 +2464,11 @@ function spawnFloatingText(x, y, text, color) {
 }
 
 // ============================================================================
-// 9. ZWEI-DAUMEN-STEUERUNG (LINKES TRACKPAD + RECHTER FEUER/NACHLADEN-BUTTON)
+// 9. ZWEI-DAUMEN-STEUERUNG (HOCH-EMPFINDLICHES TRACKPAD LINKS + FEUER RECHTS)
 // ============================================================================
 function clampCrosshair() {
-    crosshair.x = Math.max(24, Math.min(width - 24, crosshair.x));
-    crosshair.y = Math.max(36, Math.min(height - 54, crosshair.y));
+    crosshair.x = Math.max(18, Math.min(width - 18, crosshair.x));
+    crosshair.y = Math.max(26, Math.min(height - 42, crosshair.y));
 }
 
 canvas.addEventListener('touchstart', (e) => {
@@ -2498,8 +2502,9 @@ canvas.addEventListener('touchmove', (e) => {
             aimPad.lastX = t.clientX;
             aimPad.lastY = t.clientY;
 
-            crosshair.x += dx * 1.45;
-            crosshair.y += dy * 1.45;
+            // 2.6x horizontale & 2.3x vertikale Empfindlichkeit für mühelose Schwenks
+            crosshair.x += dx * AIM_SENSITIVITY_X;
+            crosshair.y += dy * AIM_SENSITIVITY_Y;
             clampCrosshair();
         }
     }
@@ -2647,7 +2652,6 @@ bindButtonTap(muteBtn, () => {
 // 10. SPIELABLAUF, WELLEN & ENDGEGNER-SPAWNING
 // ============================================================================
 function startGame() {
-    // Automatisch Vollbild & Querformat aktivieren, damit der gesamte Handy-Bildschirm genutzt wird
     enterFullscreenAndLandscape();
 
     const diffCfg = getDiffConfig();
@@ -2920,7 +2924,6 @@ function update(dt) {
         if (player.pumpAnim >= 1) player.pumpAnim = 0;
     }
 
-    // Spezialwaffen-Countdown
     if (player.weapon !== 'pumpgun') {
         player.bonusTimer -= dt;
         bonusTimerText.textContent = `${Math.max(0, player.bonusTimer).toFixed(1)}s`;
@@ -2930,12 +2933,10 @@ function update(dt) {
         }
     }
 
-    // Gatling Gun Dauerfeuer bei gedrücktem FEUER-Button
     if (isFiringHeld && player.weapon === 'gatling' && player.fireCooldown <= 0) {
         fireCurrentWeapon();
     }
 
-    // Nachlade-Logik für alle 3 Waffen
     if (player.isReloading) {
         player.reloadShellTimer -= dt;
         if (player.reloadShellTimer <= 0) {
@@ -3211,7 +3212,7 @@ function draw() {
 
     floatingTexts.forEach(ft => {
         ctx.globalAlpha = Math.min(1, ft.life * 1.4);
-        ctx.font = '800 16px Inter, sans-serif';
+        ctx.font = '800 15px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.strokeStyle = '#090a0f';
         ctx.lineWidth = 4;
@@ -3743,7 +3744,6 @@ function drawSinglePumpgunModel(baseX, baseY, tiltAngle, mirrorLeft, layout) {
 
     const pumpTravel = player.pumpAnim > 0 ? Math.sin(player.pumpAnim * Math.PI) * 32 : 0;
 
-    // Unteres Magazinrohr
     ctx.fillStyle = '#334155';
     ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 2;
@@ -3752,14 +3752,12 @@ function drawSinglePumpgunModel(baseX, baseY, tiltAngle, mirrorLeft, layout) {
     ctx.fill();
     ctx.stroke();
 
-    // Hauptlauf + belüfteter Hitzeschild
     ctx.fillStyle = '#1e293b';
     ctx.beginPath();
     ctx.roundRect(-42, -198, 18, 138, 6);
     ctx.fill();
     ctx.stroke();
 
-    // Kühlbohrungen auf dem Hitzeschild
     ctx.fillStyle = '#64748b';
     for (let hy = -186; hy <= -124; hy += 11) {
         ctx.beginPath();
@@ -3767,7 +3765,6 @@ function drawSinglePumpgunModel(baseX, baseY, tiltAngle, mirrorLeft, layout) {
         ctx.fill();
     }
 
-    // Ghost-Ring-Visier & rotes Leuchtkorn an der Mündung
     ctx.strokeStyle = '#0f172a';
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -3778,13 +3775,11 @@ function drawSinglePumpgunModel(baseX, baseY, tiltAngle, mirrorLeft, layout) {
     ctx.arc(-33, -198, 4, 0, Math.PI * 2);
     ctx.fill();
 
-    // Systemgehäuse (Receiver)
     ctx.fillStyle = '#0f172a';
     ctx.beginPath();
     ctx.roundRect(-46, -78, 42, 88, 8);
     ctx.fill();
 
-    // Auswurffenster mit sichtbarer Schrotpatrone beim Repetieren
     ctx.fillStyle = '#334155';
     ctx.fillRect(-13, -66, 8, 25);
     if (pumpTravel > 10) {
@@ -3794,7 +3789,6 @@ function drawSinglePumpgunModel(baseX, baseY, tiltAngle, mirrorLeft, layout) {
         ctx.fillRect(-12, -48, 6, 5);
     }
 
-    // Beweglicher Walnuss-Vorderschaft & Greifhand
     ctx.save();
     ctx.translate(0, pumpTravel);
     ctx.fillStyle = '#78350f';
@@ -3838,7 +3832,6 @@ function drawGatlingModel(baseX, baseY, tiltAngle, layout) {
         ctx.fill();
     }
 
-    // Rotierendes Laufbündel
     const spin = Math.sin(player.gatlingAngle) * 5;
     ctx.fillStyle = '#334155';
     ctx.strokeStyle = '#0f172a';
@@ -3853,18 +3846,15 @@ function drawGatlingModel(baseX, baseY, tiltAngle, layout) {
         ctx.fillRect(-50, -182, 32, 98);
     }
 
-    // Orange Laufschellen
     ctx.fillStyle = '#f97316';
     ctx.fillRect(-54, -165, 44, 10);
     ctx.fillRect(-54, -122, 44, 10);
 
-    // Schweres Motorgehäuse
     ctx.fillStyle = '#1e293b';
     ctx.beginPath();
     ctx.roundRect(-60, -82, 62, 94, 12);
     ctx.fill();
 
-    // Munitionsgurt an der Seite (zeigt verbleibende Ladung)
     const visibleRounds = Math.ceil((player.ammo / 100) * 5);
     for (let b = 0; b < visibleRounds; b++) {
         ctx.fillStyle = '#eab308';
