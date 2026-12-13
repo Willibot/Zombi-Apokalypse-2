@@ -7,11 +7,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>DEAD ZONE: PUMP-ACTION 2 — Michael Willert</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -29,7 +26,7 @@
             min-height: 100vh;
             overflow: hidden;
             background-color: #090a0f;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             color: #f8fafc;
         }
 
@@ -52,83 +49,61 @@
             cursor: crosshair;
         }
 
-        /* Blut-Vignette bei Treffer */
         #hurtVignette {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            background: radial-gradient(circle at center, transparent 48%, rgba(220, 38, 38, 0.72) 100%);
+            background: radial-gradient(circle at center, transparent 48%, rgba(220, 38, 38, 0.76) 100%);
             opacity: 0;
             transition: opacity 0.08s ease-out;
             z-index: 8;
         }
 
-        /* Dezenter Querformat-Hinweis im Hochformat */
-        #portraitHint {
-            display: none;
-            position: absolute;
-            bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-            right: calc(10px + env(safe-area-inset-right, 0px));
-            background: rgba(15, 23, 42, 0.9);
-            border: 1.5px solid #facc15;
-            color: #facc15;
-            font-size: 0.64rem;
-            font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 999px;
-            z-index: 16;
-            pointer-events: none;
-            white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
-        }
-
-        @media (orientation: portrait) {
-            #portraitHint {
-                display: block;
-            }
-        }
-
-        /* Schlankes, kompaktes oberes HUD */
+        /* Schlankes oberes HUD */
         .hud-top {
             position: absolute;
             top: calc(5px + env(safe-area-inset-top, 0px));
-            left: calc(8px + env(safe-area-inset-left, 0px));
-            right: calc(8px + env(safe-area-inset-right, 0px));
+            left: calc(6px + env(safe-area-inset-left, 0px));
+            right: calc(6px + env(safe-area-inset-right, 0px));
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 6px;
+            gap: 4px;
+            max-width: calc(100vw - 12px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
             pointer-events: none;
             z-index: 12;
         }
 
         .hud-panel {
-            background: rgba(15, 23, 42, 0.84);
+            background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(5px);
             border: 1px solid rgba(248, 250, 252, 0.16);
             border-radius: 9px;
-            padding: 3px 8px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+            padding: 3px 7px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+            min-width: 0;
         }
 
         .hud-stats {
             display: flex;
             flex-direction: column;
             gap: 2px;
-            min-width: 118px;
+            min-width: 104px;
+            flex-shrink: 1;
         }
 
         .hp-row {
             display: flex;
             align-items: center;
             gap: 4px;
-            font-size: 0.65rem;
+            font-size: 0.64rem;
             font-weight: 800;
             color: #fca5a5;
         }
 
         .hp-track {
             flex: 1;
+            min-width: 36px;
             height: 6px;
             background: #1e293b;
             border-radius: 999px;
@@ -147,28 +122,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 7px;
-            font-size: 0.64rem;
+            gap: 6px;
+            font-size: 0.62rem;
             font-weight: 700;
             color: #e2e8f0;
+            white-space: nowrap;
         }
 
         .score-row span.val {
             color: #facc15;
-            font-weight: 800;
+            font-weight: 900;
         }
 
         .hud-center-info {
             text-align: center;
-            padding: 3px 9px;
+            padding: 3px 8px;
+            flex-shrink: 1;
         }
 
         .wave-tag {
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.78rem;
-            letter-spacing: 0.8px;
+            font-weight: 900;
+            font-size: 0.74rem;
+            letter-spacing: 0.6px;
             color: #f8fafc;
             line-height: 1.1;
+            white-space: nowrap;
         }
 
         .wave-tag.rage {
@@ -177,10 +155,11 @@
         }
 
         .kills-tag {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 700;
             color: #94a3b8;
             line-height: 1.15;
+            white-space: nowrap;
         }
 
         .hud-diff-pill {
@@ -190,24 +169,26 @@
 
         .hud-right-btns {
             display: flex;
-            gap: 5px;
+            gap: 4px;
             pointer-events: auto;
+            flex-shrink: 0;
         }
 
         .icon-btn {
-            width: 31px;
-            height: 31px;
+            width: 29px;
+            height: 29px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(30, 41, 59, 0.88);
+            background: rgba(30, 41, 59, 0.9);
             color: #f8fafc;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 800;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
         }
 
         .icon-btn.fs-active {
@@ -216,16 +197,37 @@
         }
 
         .icon-btn:active {
-            transform: scale(0.94);
+            transform: scale(0.93);
         }
 
-        /* Kompakter Boss-HP-Balken oben links unter der schlanken HUD-Leiste */
+        @media (orientation: portrait) {
+            .hud-stats {
+                min-width: 88px;
+                padding: 3px 5px;
+            }
+            .hud-center-info {
+                padding: 3px 5px;
+            }
+            .wave-tag {
+                font-size: 0.66rem;
+            }
+            .kills-tag {
+                font-size: 0.54rem;
+            }
+            .icon-btn {
+                width: 26px;
+                height: 26px;
+                font-size: 0.76rem;
+            }
+        }
+
+        /* Kompakter Boss-HP-Balken oben links unter der HUD-Leiste */
         #bossHudWrap {
             position: absolute;
-            top: calc(41px + env(safe-area-inset-top, 0px));
-            left: calc(8px + env(safe-area-inset-left, 0px));
-            width: min(245px, 40vw);
-            background: linear-gradient(180deg, rgba(32, 10, 16, 0.88) 0%, rgba(12, 6, 10, 0.9) 100%);
+            top: calc(40px + env(safe-area-inset-top, 0px));
+            left: calc(6px + env(safe-area-inset-left, 0px));
+            width: min(230px, 44vw);
+            background: linear-gradient(180deg, rgba(32, 10, 16, 0.9) 0%, rgba(12, 6, 10, 0.92) 100%);
             border: 1px solid #ff2e43;
             border-radius: 7px;
             padding: 2px 7px;
@@ -244,9 +246,9 @@
             justify-content: space-between;
             align-items: center;
             gap: 4px;
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.62rem;
-            letter-spacing: 0.4px;
+            font-weight: 900;
+            font-size: 0.6rem;
+            letter-spacing: 0.3px;
             color: #ff4757;
             margin-bottom: 2px;
             white-space: nowrap;
@@ -277,10 +279,10 @@
         /* Spezialwaffen-Countdown links unter der HUD-Leiste */
         #bonusTimerWrap {
             position: absolute;
-            top: calc(41px + env(safe-area-inset-top, 0px));
-            left: calc(8px + env(safe-area-inset-left, 0px));
-            width: min(195px, 36vw);
-            background: rgba(15, 23, 42, 0.86);
+            top: calc(40px + env(safe-area-inset-top, 0px));
+            left: calc(6px + env(safe-area-inset-left, 0px));
+            width: min(195px, 40vw);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid #facc15;
             border-radius: 7px;
             padding: 2px 7px;
@@ -295,14 +297,14 @@
         }
 
         #bonusTimerWrap.below-boss {
-            top: calc(68px + env(safe-area-inset-top, 0px));
+            top: calc(67px + env(safe-area-inset-top, 0px));
         }
 
         .bonus-timer-header {
             display: flex;
             justify-content: space-between;
             gap: 4px;
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             font-weight: 800;
             color: #facc15;
             margin-bottom: 2px;
@@ -324,20 +326,20 @@
             transition: width 0.05s linear;
         }
 
-        /* Kompaktes Side-Badge am äußeren rechten Rand */
+        /* Kompaktes Side-Badge am äußeren rechten Rand (Horizont bleibt zu 100 % frei) */
         #waveBanner {
             position: absolute;
-            top: calc(42px + env(safe-area-inset-top, 0px));
-            right: calc(8px + env(safe-area-inset-right, 0px));
-            max-width: 170px;
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.64rem;
-            letter-spacing: 0.5px;
+            top: calc(41px + env(safe-area-inset-top, 0px));
+            right: calc(6px + env(safe-area-inset-right, 0px));
+            max-width: 190px;
+            font-weight: 900;
+            font-size: 0.62rem;
+            letter-spacing: 0.4px;
             line-height: 1.2;
             color: #facc15;
             text-align: right;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-            background: rgba(15, 23, 42, 0.82);
+            background: rgba(15, 23, 42, 0.84);
             backdrop-filter: blur(4px);
             border: 1px solid rgba(250, 204, 21, 0.55);
             border-right-width: 3px;
@@ -357,15 +359,17 @@
             transform: translateX(0);
         }
 
-        /* Unteres HUD: Kompakte Munition links & Zwei-Daumen-Steuerung rechts */
+        /* Unteres HUD: Munition links & ergonomische Action-Buttons rechts */
         .hud-bottom {
             position: absolute;
             bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-            left: calc(10px + env(safe-area-inset-left, 0px));
-            right: calc(10px + env(safe-area-inset-right, 0px));
+            left: calc(8px + env(safe-area-inset-left, 0px));
+            right: calc(8px + env(safe-area-inset-right, 0px));
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
+            gap: 6px;
+            max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
             pointer-events: none;
             z-index: 12;
         }
@@ -375,50 +379,58 @@
             flex-direction: column;
             gap: 4px;
             align-items: flex-start;
+            min-width: 0;
+            flex-shrink: 1;
         }
 
         .trackpad-badge {
-            background: rgba(15, 23, 42, 0.68);
-            border: 1px dashed rgba(148, 163, 184, 0.4);
-            border-radius: 8px;
-            padding: 2px 7px;
-            font-size: 0.6rem;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px dashed rgba(148, 163, 184, 0.42);
+            border-radius: 7px;
+            padding: 2px 6px;
+            font-size: 0.56rem;
             font-weight: 700;
             color: #cbd5e1;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .ammo-panel {
-            background: rgba(15, 23, 42, 0.86);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(248, 250, 252, 0.16);
             border-radius: 10px;
-            padding: 5px 8px;
-            min-width: 128px;
+            padding: 5px 7px;
+            min-width: 118px;
+            max-width: 100%;
         }
 
         .weapon-title {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
-            font-size: 0.62rem;
-            font-weight: 800;
-            letter-spacing: 0.3px;
+            gap: 5px;
+            font-size: 0.58rem;
+            font-weight: 900;
+            letter-spacing: 0.2px;
             color: #facc15;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
+            white-space: nowrap;
         }
 
         .shells-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 2.5px;
+            gap: 2px;
             align-items: center;
-            min-height: 15px;
-            max-width: 155px;
+            min-height: 14px;
+            max-width: 146px;
         }
 
         .shell-icon {
-            width: 7px;
-            height: 14px;
+            width: 6.5px;
+            height: 13px;
             border-radius: 2px;
             background: linear-gradient(180deg, #dc2626 0%, #dc2626 72%, #eab308 72%, #eab308 100%);
             border: 1px solid rgba(255, 255, 255, 0.32);
@@ -443,7 +455,7 @@
             background: #1e293b;
             border-radius: 999px;
             overflow: hidden;
-            border: 1px solid rgba(249, 115, 22, 0.45);
+            border: 1px solid rgba(249, 115, 22, 0.5);
         }
 
         .gatling-bar-fill {
@@ -452,24 +464,24 @@
             transition: width 0.05s linear;
         }
 
-        /* Ergonomische rechte Daumen-Buttons (NACHLADEN + FEUER) */
         .action-btns-right {
             display: flex;
             align-items: flex-end;
-            gap: 8px;
+            gap: 6px;
             pointer-events: auto;
+            flex-shrink: 0;
         }
 
         .reload-btn {
-            height: 52px;
-            padding: 0 13px;
-            border-radius: 15px;
+            height: 48px;
+            padding: 0 10px;
+            border-radius: 13px;
             border: 2px solid #facc15;
             background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
             color: #facc15;
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 0.6px;
+            font-weight: 900;
+            font-size: 0.72rem;
+            letter-spacing: 0.4px;
             cursor: pointer;
             box-shadow: 0 4px 0 #0f172a, 0 6px 14px rgba(0, 0, 0, 0.65);
             display: flex;
@@ -492,17 +504,17 @@
         }
 
         .fire-btn {
-            width: 76px;
-            height: 76px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
             border: 2.5px solid #fecaca;
             background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 75%, #7f1d1d 100%);
             color: #ffffff;
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.9rem;
-            letter-spacing: 0.8px;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            box-shadow: 0 5px 0 #450a0a, 0 8px 20px rgba(220, 38, 38, 0.55);
+            box-shadow: 0 5px 0 #450a0a, 0 8px 18px rgba(220, 38, 38, 0.55);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -516,25 +528,55 @@
             background: radial-gradient(circle at 35% 30%, #f87171 0%, #dc2626 75%, #991b1b 100%);
         }
 
+        /* Hochformat: FEUER links/mittig neben NACHLADEN rechts innerhalb des Rahmens */
+        @media (orientation: portrait) {
+            .hud-bottom {
+                gap: 5px;
+            }
+            .ammo-panel {
+                min-width: 96px;
+                padding: 4px 6px;
+            }
+            .shells-row {
+                max-width: 112px;
+            }
+            .action-btns-right {
+                gap: 6px;
+            }
+            .fire-btn {
+                order: 1;
+                width: 68px;
+                height: 68px;
+                font-size: 0.78rem;
+            }
+            .reload-btn {
+                order: 2;
+                height: 48px;
+                padding: 0 8px;
+                font-size: 0.64rem;
+            }
+        }
+
         @keyframes pulseBtn {
             from { transform: scale(1); }
             to { transform: scale(1.07); }
         }
 
-        /* Overlays (Start, Pause, Game Over) */
+        /* Overlays (Start, Pause, Game Over) – passgenauer Rahmen auch im Hochkantformat */
         .overlay {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100dvh;
-            background: radial-gradient(circle at center, rgba(30, 14, 20, 0.90) 0%, rgba(9, 10, 15, 0.98) 100%);
+            background: radial-gradient(circle at center, rgba(30, 14, 20, 0.92) 0%, rgba(9, 10, 15, 0.98) 100%);
             backdrop-filter: blur(6px);
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: calc(10px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+            padding: calc(10px + env(safe-area-inset-top, 0px)) calc(10px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px));
             z-index: 50;
             overflow-y: auto;
+            overflow-x: hidden;
         }
 
         .overlay.hidden {
@@ -544,19 +586,21 @@
         .card {
             background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
             border: 2.5px solid #dc2626;
-            border-radius: 22px;
-            padding: 13px 18px;
-            max-width: 600px;
+            border-radius: 20px;
+            padding: 12px 14px;
             width: 100%;
+            max-width: min(580px, 100%);
+            min-width: 0;
             text-align: center;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(220, 38, 38, 0.25);
+            overflow: hidden;
         }
 
         .game-logo {
-            font-family: 'Black Ops One', sans-serif;
-            font-size: clamp(1.45rem, 4.4vw, 2.05rem);
-            line-height: 1.05;
-            letter-spacing: 1.5px;
+            font-weight: 900;
+            font-size: clamp(1.3rem, 4.5vw, 1.95rem);
+            line-height: 1.08;
+            letter-spacing: 1px;
             color: #f8fafc;
             text-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
             margin-bottom: 2px;
@@ -564,18 +608,18 @@
 
         .game-logo .sub-logo {
             display: inline-block;
-            font-size: clamp(1.0rem, 3.2vw, 1.35rem);
+            font-size: clamp(0.95rem, 3.3vw, 1.3rem);
             color: #ef4444;
-            margin-left: 6px;
+            margin-left: 4px;
         }
 
         .game-logo .big-two {
             display: inline-block;
-            font-size: 1.3em;
+            font-size: 1.28em;
             color: #facc15;
             text-shadow: 0 0 18px rgba(250, 204, 21, 0.75), 2px 3px 0 #991b1b;
             transform: rotate(-4deg);
-            margin-left: 4px;
+            margin-left: 3px;
         }
 
         .dev-badge {
@@ -583,16 +627,17 @@
             background: rgba(250, 204, 21, 0.14);
             border: 1.5px solid #facc15;
             color: #facc15;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
-            padding: 2px 11px;
+            letter-spacing: 0.5px;
+            padding: 2px 10px;
             border-radius: 999px;
             margin: 3px 0 6px;
+            max-width: 100%;
         }
 
         .card p {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: #cbd5e1;
             line-height: 1.32;
             margin-bottom: 8px;
@@ -600,52 +645,119 @@
 
         .controls-box {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 6px;
+            width: 100%;
+            min-width: 0;
             background: rgba(15, 23, 42, 0.75);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 13px;
-            padding: 7px 9px;
-            margin-bottom: 9px;
+            padding: 7px 8px;
+            margin-bottom: 8px;
             text-align: left;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #94a3b8;
+        }
+
+        .control-item {
+            min-width: 0;
+            word-wrap: break-word;
         }
 
         .control-item strong {
             display: block;
             color: #f8fafc;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             margin-bottom: 1px;
         }
 
-        /* Schwierigkeitsgrad-Auswahl (Stufe 1 bis 5) */
-        .difficulty-section {
-            background: rgba(15, 23, 42, 0.82);
-            border: 1.5px solid rgba(250, 204, 21, 0.28);
-            border-radius: 14px;
-            padding: 8px 10px;
+        .setup-row-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 7px;
+            width: 100%;
+            min-width: 0;
             margin-bottom: 10px;
         }
 
+        .orientation-section, .difficulty-section {
+            width: 100%;
+            min-width: 0;
+            background: rgba(15, 23, 42, 0.84);
+            border-radius: 13px;
+            padding: 7px 8px;
+        }
+
+        .orientation-section {
+            border: 1.5px solid rgba(56, 189, 248, 0.35);
+        }
+
+        .difficulty-section {
+            border: 1.5px solid rgba(250, 204, 21, 0.28);
+        }
+
         .difficulty-header {
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 0.76rem;
-            letter-spacing: 0.8px;
+            font-weight: 900;
+            font-size: 0.72rem;
+            letter-spacing: 0.6px;
             color: #f8fafc;
             margin-bottom: 6px;
         }
 
+        .orient-buttons-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .orient-btn {
+            width: 100%;
+            min-width: 0;
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            padding: 7px 4px;
+            color: #cbd5e1;
+            font-weight: 900;
+            font-size: 0.72rem;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .orient-btn:active {
+            transform: scale(0.96);
+        }
+
+        .orient-btn.active {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45), inset 0 0 8px rgba(56, 189, 248, 0.25);
+        }
+
         .diff-buttons-row {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
+            width: 100%;
+            min-width: 0;
         }
 
         .diff-btn {
+            width: 100%;
+            min-width: 0;
             background: #1e293b;
             border: 2px solid #334155;
-            border-radius: 11px;
+            border-radius: 10px;
             padding: 6px 2px;
             color: #cbd5e1;
             cursor: pointer;
@@ -654,6 +766,7 @@
             align-items: center;
             justify-content: center;
             gap: 2px;
+            overflow: hidden;
             transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
         }
 
@@ -662,16 +775,19 @@
         }
 
         .diff-btn .diff-num {
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 1.05rem;
+            font-weight: 900;
+            font-size: 0.98rem;
             line-height: 1;
         }
 
         .diff-btn .diff-name {
-            font-size: 0.56rem;
+            font-size: 0.52rem;
             font-weight: 800;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
             text-transform: uppercase;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
             white-space: nowrap;
         }
 
@@ -679,7 +795,7 @@
             background: linear-gradient(180deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
             border-color: var(--diff-color, #facc15);
             color: #ffffff;
-            box-shadow: 0 0 14px var(--diff-glow, rgba(250, 204, 21, 0.45)), inset 0 0 8px var(--diff-glow, rgba(250, 204, 21, 0.25));
+            box-shadow: 0 0 12px var(--diff-glow, rgba(250, 204, 21, 0.45)), inset 0 0 8px var(--diff-glow, rgba(250, 204, 21, 0.25));
             transform: translateY(-1px);
         }
 
@@ -688,23 +804,25 @@
         }
 
         .diff-desc {
-            margin-top: 6px;
-            font-size: 0.72rem;
+            margin-top: 5px;
+            font-size: 0.68rem;
             font-weight: 700;
             color: #facc15;
-            min-height: 1.1em;
+            line-height: 1.25;
+            word-wrap: break-word;
         }
 
         .primary-btn {
             width: 100%;
-            padding: 12px 18px;
-            border-radius: 15px;
+            max-width: 100%;
+            padding: 11px 12px;
+            border-radius: 14px;
             border: 2px solid #fecaca;
             background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
             color: #ffffff;
-            font-family: 'Black Ops One', sans-serif;
-            font-size: 1.08rem;
-            letter-spacing: 1.2px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            letter-spacing: 0.8px;
             cursor: pointer;
             box-shadow: 0 5px 0 #7f1d1d, 0 10px 20px rgba(220, 38, 38, 0.45);
         }
@@ -714,41 +832,81 @@
             box-shadow: 0 2px 0 #7f1d1d;
         }
 
+        @media (orientation: portrait) {
+            .card {
+                padding: 10px 10px;
+                border-radius: 16px;
+            }
+            .controls-box {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 4px;
+                padding: 6px 8px;
+                font-size: 0.65rem;
+            }
+            .orient-btn {
+                font-size: 0.66rem;
+                padding: 6px 3px;
+            }
+            .diff-btn {
+                padding: 5px 1px;
+                border-radius: 8px;
+            }
+            .diff-btn .diff-num {
+                font-size: 0.88rem;
+            }
+            .diff-btn .diff-name {
+                font-size: 0.44rem;
+                letter-spacing: 0;
+            }
+            .primary-btn {
+                font-size: 0.86rem;
+                padding: 10px 8px;
+            }
+        }
+
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            margin-bottom: 12px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+            width: 100%;
+            min-width: 0;
+            margin-bottom: 10px;
         }
 
         @media (max-width: 520px) {
             .stats-grid {
-                grid-template-columns: repeat(3, 1fr);
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
         .stat-cell {
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 7px 4px;
+            border-radius: 11px;
+            padding: 6px 4px;
+            min-width: 0;
+            overflow: hidden;
         }
 
         .stat-cell small {
             display: block;
-            font-size: 0.64rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #94a3b8;
         }
 
         .stat-cell strong {
-            font-size: 1.08rem;
+            display: block;
+            font-size: 0.96rem;
             color: #facc15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .footer-sig {
             margin-top: 8px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: #64748b;
         }
@@ -759,7 +917,6 @@
 <div id="game-container">
     <canvas id="gameCanvas"></canvas>
     <div id="hurtVignette"></div>
-    <div id="portraitHint">📱 Handy quer halten!</div>
 
     <!-- Kompaktes oberes HUD -->
     <div class="hud-top">
@@ -781,6 +938,7 @@
         </div>
 
         <div class="hud-right-btns">
+            <button type="button" id="orientToggleBtn" class="icon-btn" title="Hochformat / Querformat wechseln">↻</button>
             <button type="button" id="fullscreenBtn" class="icon-btn" title="Vollbild an/aus">⛶</button>
             <button type="button" id="muteBtn" class="icon-btn" title="Ton an/aus">🔊</button>
             <button type="button" id="pauseBtn" class="icon-btn" title="Pause">⏸️</button>
@@ -802,20 +960,20 @@
     <div id="bonusTimerWrap">
         <div class="bonus-timer-header">
             <span id="bonusWeaponLabel">🔥 M134 GATLING</span>
-            <span id="bonusTimerText">22.0s</span>
+            <span id="bonusTimerText">18.0s</span>
         </div>
         <div class="bonus-timer-track">
             <div id="bonusTimerFill"></div>
         </div>
     </div>
 
-    <!-- Side-Badge am äußeren rechten Rand -->
+    <!-- Side-Badge am äußeren rechten Rand (Horizont bleibt frei) -->
     <div id="waveBanner">WELLE 1</div>
 
-    <!-- Unteres HUD: Kompakte Munition links & Zwei-Daumen-Steuerung rechts -->
+    <!-- Unteres HUD: Munition links & ergonomische Action-Buttons rechts -->
     <div class="hud-bottom">
         <div class="bottom-left-group">
-            <div class="trackpad-badge">🕹️ Links wischen = Zielen</div>
+            <div class="trackpad-badge" id="aimModeBadge">🕹️ Daumen wischen = Zielen</div>
             <div class="ammo-panel">
                 <div class="weapon-title">
                     <span id="weaponTitle">12-GAUGE PUMPGUN</span>
@@ -839,53 +997,68 @@
                 <span class="sub-logo">PUMP-ACTION <span class="big-two">2</span></span>
             </div>
             <div class="dev-badge">Entwickelt von Michael Willert</div>
-            <p>Querformat-Action im Vollbild mit empfindlichem Linke-Hand-Trackpad: Kleine Daumenbewegungen genügen, um das Fadenkreuz blitzschnell über die gesamte Bildschirmbreite zu schwenken!</p>
+            <p>Wähle dein Bildschirmformat (Hoch- oder Querformat) und den Schwierigkeitsgrad, bevor du die Zombie-Horde mit Pumpgun, Doppel-Pumpgun und der M134 Gatling Gun aufhältst!</p>
 
             <div class="controls-box">
                 <div class="control-item">
-                    <strong>🕹️ Linker Daumen (Hohe Empfindlichkeit)</strong>
-                    Kleine Bewegung = schneller Schwenk von links nach rechts!
+                    <strong>📱 Hochformat-Touchpad (2.6x)</strong>
+                    Spielfläche = relatives Trackpad; unten FEUER &amp; NACHLADEN.
                 </div>
                 <div class="control-item">
-                    <strong>🔥 Rechter Daumen (FEUER)</strong>
-                    Tippen für Pumpguns, halten für Gatling!
+                    <strong>📺 Querformat-Touchpad (2.6x)</strong>
+                    Linkes Schnell-Trackpad + rechte Feuer-/Nachlade-Buttons.
                 </div>
                 <div class="control-item">
                     <strong>🔫 3 Waffen + Nachladen</strong>
-                    Pumpgun (8), Doppel-Pumpgun (16), Gatling (100).
+                    Pumpgun (8), Doppel-Pumpgun (16), Gatling Gun (100 Schuss).
                 </div>
                 <div class="control-item">
-                    <strong>💀 Endgegner-Bosse</strong>
-                    Am Ende jeder Welle wartet ein Boss!
+                    <strong>💀 5 Wellen-Endgegner</strong>
+                    Am Ende jeder Welle wartet ein einzigartiger Boss!
                 </div>
             </div>
 
-            <!-- Schwierigkeitsgrad-Auswahl (Stufe 1 bis 5) -->
-            <div class="difficulty-section">
-                <div class="difficulty-header">⚙️ SCHWIERIGKEITSGRAD WÄHLEN (1–5)</div>
-                <div class="diff-buttons-row" id="diffButtonsRow">
-                    <button type="button" class="diff-btn" data-level="1" style="--diff-color:#22c55e; --diff-glow:rgba(34,197,94,0.45);">
-                        <span class="diff-num">1</span>
-                        <span class="diff-name">REKRUT</span>
-                    </button>
-                    <button type="button" class="diff-btn active" data-level="2" style="--diff-color:#38bdf8; --diff-glow:rgba(56,189,248,0.45);">
-                        <span class="diff-num">2</span>
-                        <span class="diff-name">ÜBERLEBENDER</span>
-                    </button>
-                    <button type="button" class="diff-btn" data-level="3" style="--diff-color:#facc15; --diff-glow:rgba(250,204,21,0.45);">
-                        <span class="diff-num">3</span>
-                        <span class="diff-name">VETERAN</span>
-                    </button>
-                    <button type="button" class="diff-btn" data-level="4" style="--diff-color:#f97316; --diff-glow:rgba(249,115,22,0.45);">
-                        <span class="diff-num">4</span>
-                        <span class="diff-name">ALPTRAUM</span>
-                    </button>
-                    <button type="button" class="diff-btn" data-level="5" style="--diff-color:#ef4444; --diff-glow:rgba(239,68,68,0.5);">
-                        <span class="diff-num">5</span>
-                        <span class="diff-name">APOCALYPSE</span>
-                    </button>
+            <div class="setup-row-grid">
+                <!-- Bildschirmformat-Auswahl (Hochformat / Querformat) -->
+                <div class="orientation-section">
+                    <div class="difficulty-header">📐 BILDSCHIRMFORMAT WÄHLEN</div>
+                    <div class="orient-buttons-row" id="orientButtonsRow">
+                        <button type="button" class="orient-btn" data-orient="portrait">
+                            <span>📱</span><span>HOCHFORMAT</span>
+                        </button>
+                        <button type="button" class="orient-btn active" data-orient="landscape">
+                            <span>📺</span><span>QUERFORMAT</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="diff-desc" id="diffDescText">Stufe 2 (Überlebender): Ausgewogene Action (1.0x Punkte)</div>
+
+                <!-- Schwierigkeitsgrad-Auswahl (Stufe 1 bis 5) -->
+                <div class="difficulty-section">
+                    <div class="difficulty-header">⚙️ SCHWIERIGKEITSGRAD WÄHLEN (1–5)</div>
+                    <div class="diff-buttons-row" id="diffButtonsRow">
+                        <button type="button" class="diff-btn" data-level="1" style="--diff-color:#22c55e; --diff-glow:rgba(34,197,94,0.45);">
+                            <span class="diff-num">1</span>
+                            <span class="diff-name">REKRUT</span>
+                        </button>
+                        <button type="button" class="diff-btn active" data-level="2" style="--diff-color:#38bdf8; --diff-glow:rgba(56,189,248,0.45);">
+                            <span class="diff-num">2</span>
+                            <span class="diff-name">ÜBERLEBENDER</span>
+                        </button>
+                        <button type="button" class="diff-btn" data-level="3" style="--diff-color:#facc15; --diff-glow:rgba(250,204,21,0.45);">
+                            <span class="diff-num">3</span>
+                            <span class="diff-name">VETERAN</span>
+                        </button>
+                        <button type="button" class="diff-btn" data-level="4" style="--diff-color:#f97316; --diff-glow:rgba(249,115,22,0.45);">
+                            <span class="diff-num">4</span>
+                            <span class="diff-name">ALPTRAUM</span>
+                        </button>
+                        <button type="button" class="diff-btn" data-level="5" style="--diff-color:#ef4444; --diff-glow:rgba(239,68,68,0.5);">
+                            <span class="diff-num">5</span>
+                            <span class="diff-name">APOCALYPSE</span>
+                        </button>
+                    </div>
+                    <div class="diff-desc" id="diffDescText">Stufe 2 (Überlebender): Ausgewogene Action (1.0x Punkte)</div>
+                </div>
             </div>
 
             <button type="button" id="startBtn" class="primary-btn">🔫 SPIEL STARTEN (VOLLBILD)</button>
@@ -946,26 +1119,25 @@
  */
 
 // ============================================================================
-// 1. WEB AUDIO API SOUND-SYNTHESIZER
+// 1. WEB AUDIO API SOUND-SYNTHESIZER (KEINE EXTERNEN DATEIEN)
 // ============================================================================
 class CombatAudio {
     constructor() {
         this.ctx = null;
         this.muted = false;
         this.noiseBuffer = null;
+        this.lastWhirTime = 0;
     }
 
     init() {
         try {
             if (!this.ctx) {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) {
-                    this.ctx = new AudioCtx();
-                    this.noiseBuffer = this.createNoiseBuffer(1.0);
-                }
+                this.ctx = new AudioCtx();
+                this.noiseBuffer = this.createNoiseBuffer(1.0);
             }
-            if (this.ctx && this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
+            if (this.ctx.state === 'suspended') {
+                this.ctx.resume();
             }
         } catch (e) {
             this.ctx = null;
@@ -997,9 +1169,9 @@ class CombatAudio {
             const sub = this.ctx.createOscillator();
             const subGain = this.ctx.createGain();
             sub.type = 'sine';
-            sub.frequency.setValueAtTime(isAkimbo ? 132 : 115, now);
+            sub.frequency.setValueAtTime(isAkimbo ? 135 : 116, now);
             sub.frequency.exponentialRampToValueAtTime(24, now + 0.25);
-            subGain.gain.setValueAtTime(isAkimbo ? 0.68 : 0.52, now);
+            subGain.gain.setValueAtTime(isAkimbo ? 0.68 : 0.54, now);
             subGain.gain.exponentialRampToValueAtTime(0.005, now + 0.27);
             sub.connect(subGain);
             subGain.connect(this.ctx.destination);
@@ -1026,6 +1198,7 @@ class CombatAudio {
         } catch (e) {}
     }
 
+    // Authentisches zweiphasiges "RATSCH-RATSCH" Repetier-Geräusch
     playRatschRatsch(isDouble = false) {
         if (this.muted) return;
         try {
@@ -1117,23 +1290,69 @@ class CombatAudio {
         } catch (e) {}
     }
 
-    playGatlingShot() {
+    // Fetziger Gatling-Dauerfeuer-Sound mit Sub-Bass-Punch, komprimiertem Knall & Rotations-Surren
+    playGatlingShot(heatLevel = 0.5) {
         if (this.muted) return;
         try {
             this.init();
             if (!this.ctx) return;
             const now = this.ctx.currentTime;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(225 + Math.random() * 65, now);
-            osc.frequency.exponentialRampToValueAtTime(55, now + 0.065);
-            gain.gain.setValueAtTime(0.26, now);
-            gain.gain.exponentialRampToValueAtTime(0.005, now + 0.07);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.075);
+
+            const sub = this.ctx.createOscillator();
+            const subGain = this.ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(155 + Math.random() * 26, now);
+            sub.frequency.exponentialRampToValueAtTime(32, now + 0.064);
+            subGain.gain.setValueAtTime(0.38, now);
+            subGain.gain.exponentialRampToValueAtTime(0.004, now + 0.07);
+            sub.connect(subGain);
+            subGain.connect(this.ctx.destination);
+            sub.start(now);
+            sub.stop(now + 0.074);
+
+            if (this.noiseBuffer) {
+                const nSrc = this.ctx.createBufferSource();
+                nSrc.buffer = this.noiseBuffer;
+                const bp = this.ctx.createBiquadFilter();
+                bp.type = 'bandpass';
+                bp.frequency.setValueAtTime(1320 + heatLevel * 440 + Math.random() * 260, now);
+                bp.Q.value = 1.2;
+
+                const nGain = this.ctx.createGain();
+                nGain.gain.setValueAtTime(0.36, now);
+                nGain.gain.exponentialRampToValueAtTime(0.004, now + 0.058);
+
+                nSrc.connect(bp);
+                bp.connect(nGain);
+                nGain.connect(this.ctx.destination);
+                nSrc.start(now);
+                nSrc.stop(now + 0.062);
+            }
+
+            if (now - this.lastWhirTime >= 0.08) {
+                this.lastWhirTime = now;
+                const whir = this.ctx.createOscillator();
+                const wFilter = this.ctx.createBiquadFilter();
+                const wGain = this.ctx.createGain();
+
+                whir.type = 'sawtooth';
+                const whirPitch = 300 + heatLevel * 200;
+                whir.frequency.setValueAtTime(whirPitch, now);
+                whir.frequency.linearRampToValueAtTime(whirPitch * 1.14, now + 0.085);
+
+                wFilter.type = 'bandpass';
+                wFilter.frequency.setValueAtTime(980, now);
+                wFilter.Q.value = 4.2;
+
+                wGain.gain.setValueAtTime(0.15, now);
+                wGain.gain.exponentialRampToValueAtTime(0.004, now + 0.09);
+
+                whir.connect(wFilter);
+                wFilter.connect(wGain);
+                wGain.connect(this.ctx.destination);
+                whir.start(now);
+                whir.stop(now + 0.095);
+            }
         } catch (e) {}
     }
 
@@ -1355,10 +1574,63 @@ class CombatAudio {
 }
 
 // ============================================================================
-// 2. VOLLBILD-API & ORIENTATION LOCK
+// 2. VOLLBILD-API & EXPLIZITE ORIENTATION-AUSWAHL (HOCHFORMAT / QUERFORMAT)
 // ============================================================================
 const gameContainer = document.getElementById('game-container');
 const fullscreenBtn = document.getElementById('fullscreenBtn');
+const orientToggleBtn = document.getElementById('orientToggleBtn');
+const aimModeBadge = document.getElementById('aimModeBadge');
+
+let selectedOrientation = window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
+
+function updateOrientationUI() {
+    document.querySelectorAll('.orient-btn').forEach(btn => {
+        const val = btn.getAttribute('data-orient');
+        btn.classList.toggle('active', val === selectedOrientation);
+    });
+    if (orientToggleBtn) {
+        orientToggleBtn.title = selectedOrientation === 'portrait'
+            ? 'Aktuell: Hochformat (Tippen für Querformat)'
+            : 'Aktuell: Querformat (Tippen für Hochformat)';
+    }
+    if (aimModeBadge) {
+        aimModeBadge.textContent = (height > width)
+            ? '🕹️ Daumen wischen = Zielen (2.6x)'
+            : '🕹️ Links wischen = Zielen (2.6x)';
+    }
+}
+
+function selectOrientationMode(mode, applyLockNow = false) {
+    selectedOrientation = (mode === 'portrait') ? 'portrait' : 'landscape';
+    updateOrientationUI();
+    if (applyLockNow) {
+        applyOrientationLock(selectedOrientation);
+    }
+}
+
+function applyOrientationLock(targetMode) {
+    const lockType = (targetMode === 'portrait') ? 'portrait' : 'landscape';
+    try {
+        if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock(lockType).catch(() => {});
+        }
+    } catch (e) {}
+    setTimeout(() => {
+        resizeCanvas();
+        updateOrientationUI();
+    }, 90);
+}
+
+function toggleOrientationMode() {
+    const nextMode = selectedOrientation === 'portrait' ? 'landscape' : 'portrait';
+    selectOrientationMode(nextMode, true);
+    if (gameState === STATE.PLAYING) {
+        showWaveBanner(
+            nextMode === 'portrait' ? '📱 HOCHFORMAT' : '📺 QUERFORMAT',
+            '#38bdf8'
+        );
+    }
+}
 
 function isFullscreenActive() {
     return !!(
@@ -1377,7 +1649,8 @@ function updateFullscreenButtonUI() {
     fullscreenBtn.title = active ? 'Vollbild beenden' : 'Vollbild aktivieren';
 }
 
-function enterFullscreenAndLandscape() {
+function enterFullscreenWithSelectedOrientation() {
+    const desiredOrient = selectedOrientation;
     try {
         const target = document.documentElement;
         if (!isFullscreenActive()) {
@@ -1391,19 +1664,17 @@ function enterFullscreenAndLandscape() {
                 if (promise && typeof promise.then === 'function') {
                     promise
                         .then(() => {
-                            try {
-                                if (screen.orientation && screen.orientation.lock) {
-                                    screen.orientation.lock('landscape').catch(() => {});
-                                }
-                            } catch (e) {}
-                            setTimeout(resizeCanvas, 80);
+                            applyOrientationLock(desiredOrient);
                         })
-                        .catch(() => {});
+                        .catch(() => {
+                            applyOrientationLock(desiredOrient);
+                        });
+                    return;
                 }
             }
         }
     } catch (e) {}
-    setTimeout(resizeCanvas, 60);
+    applyOrientationLock(desiredOrient);
 }
 
 function toggleFullscreenMode() {
@@ -1416,18 +1687,24 @@ function toggleFullscreenMode() {
                 document.msExitFullscreen;
             if (exit) exit.call(document);
         } else {
-            enterFullscreenAndLandscape();
+            enterFullscreenWithSelectedOrientation();
         }
     } catch (e) {}
 }
 
 document.addEventListener('fullscreenchange', () => {
     updateFullscreenButtonUI();
-    setTimeout(resizeCanvas, 60);
+    setTimeout(() => {
+        resizeCanvas();
+        updateOrientationUI();
+    }, 60);
 });
 document.addEventListener('webkitfullscreenchange', () => {
     updateFullscreenButtonUI();
-    setTimeout(resizeCanvas, 60);
+    setTimeout(() => {
+        resizeCanvas();
+        updateOrientationUI();
+    }, 60);
 });
 
 // ============================================================================
@@ -1547,7 +1824,7 @@ let width = window.innerWidth;
 let height = window.innerHeight;
 let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-const BONUS_DURATION = 22.0;
+const BONUS_DURATION = 18.0;
 
 const WEAPONS = {
     pumpgun: {
@@ -1666,7 +1943,7 @@ const crosshair = {
     hitCrit: false
 };
 
-// Hohe Empfindlichkeit auf dem linken Touch-Trackpad für mühelose Schwenks von ganz links nach ganz rechts
+// Identische hohe Trackpad-Empfindlichkeit für Hoch- und Querformat
 const AIM_SENSITIVITY_X = 2.6;
 const AIM_SENSITIVITY_Y = 2.3;
 
@@ -1685,7 +1962,7 @@ let wave = 1;
 let zombiesToSpawn = 0;
 let spawnTimer = 0;
 let wavePauseTimer = 0;
-let crateSpawnTimer = 11;
+let crateSpawnTimer = 10;
 let bannerTimer = null;
 let screenShake = 0;
 let animTime = 0;
@@ -1741,6 +2018,16 @@ document.querySelectorAll('.diff-btn').forEach(btn => {
     btn.addEventListener('touchend', pick, { passive: false });
 });
 
+document.querySelectorAll('.orient-btn').forEach(btn => {
+    const pickOrient = (e) => {
+        if (e && e.cancelable && e.type !== 'click') e.preventDefault();
+        e.stopPropagation();
+        selectOrientationMode(btn.getAttribute('data-orient'), false);
+    };
+    btn.addEventListener('click', pickOrient);
+    btn.addEventListener('touchend', pickOrient, { passive: false });
+});
+
 function addScore(basePoints) {
     const mult = getDiffConfig().scoreMult;
     const finalPts = Math.round(basePoints * mult);
@@ -1764,6 +2051,7 @@ function resizeCanvas() {
 
     crosshair.x = Math.max(24, Math.min(width - 24, crosshair.x || width * 0.5));
     crosshair.y = Math.max(32, Math.min(height - 48, crosshair.y || height * 0.46));
+    updateOrientationUI();
 }
 
 window.addEventListener('resize', resizeCanvas);
@@ -1773,15 +2061,17 @@ if (window.visualViewport) {
 }
 
 function project3D(worldX, z) {
-    const horizonY = height * 0.34;
-    const bottomY = height * 0.90;
+    const isPort = height > width;
+    const horizonY = height * (isPort ? 0.36 : 0.34);
+    const bottomY = height * (isPort ? 0.87 : 0.90);
     const clampedZ = Math.max(0.02, Math.min(1.15, z));
     const perspective = Math.pow(clampedZ, 1.28);
 
     const groundY = horizonY + (bottomY - horizonY) * perspective;
-    const roadHalfWidth = (width * 0.08) + (width * 0.46) * perspective;
+    const roadHalfWidth = (width * (isPort ? 0.11 : 0.08)) + (width * (isPort ? 0.45 : 0.46)) * perspective;
     const screenX = width * 0.5 + worldX * roadHalfWidth;
-    const scale = 0.16 + perspective * 1.18;
+    const baseScale = isPort ? 0.92 : 1.18;
+    const scale = 0.16 + perspective * baseScale;
 
     return { screenX, groundY, scale };
 }
@@ -1889,7 +2179,7 @@ function activateBonusWeapon(weaponKey, screenX, screenY) {
     player.ammo = WEAPONS[weaponKey].maxAmmo;
     player.bonusTimer = BONUS_DURATION;
     player.isReloading = false;
-    player.fireCooldown = 0.06;
+    player.fireCooldown = 0.04;
     player.gatlingHeat = 0;
 
     const wDef = WEAPONS[weaponKey];
@@ -1938,15 +2228,17 @@ function getWeaponPerspectiveLayout() {
     const isLandscape = width > height;
     const aimNormX = (crosshair.x / width) - 0.5;
     const aimNormY = (crosshair.y / height) - 0.45;
-    const recoilY = player.recoil * (isLandscape ? 20 : 28);
+    const recoilY = player.recoil * (isLandscape ? 20 : 18);
     const recoilRot = player.recoil * 0.07;
 
     return {
         isLandscape,
-        scale: isLandscape ? Math.min(1.02, Math.max(0.68, height / 430)) : Math.min(0.95, Math.max(0.68, width / 430)),
-        foreshortenY: isLandscape ? 0.56 : 0.72,
-        aimOffsetX: aimNormX * (isLandscape ? 54 : 44),
-        aimPitch: aimNormY * (isLandscape ? 0.16 : 0.12),
+        scale: isLandscape
+            ? Math.min(1.02, Math.max(0.68, height / 430))
+            : Math.min(0.84, Math.max(0.56, width / 470)),
+        foreshortenY: isLandscape ? 0.56 : 0.48,
+        aimOffsetX: aimNormX * (isLandscape ? 54 : 34),
+        aimPitch: aimNormY * (isLandscape ? 0.16 : 0.10),
         recoilY,
         recoilRot
     };
@@ -1955,8 +2247,8 @@ function getWeaponPerspectiveLayout() {
 function getGatlingMuzzleScreenPos() {
     const layout = getWeaponPerspectiveLayout();
     const baseX = width * (layout.isLandscape ? 0.58 : 0.62) + layout.aimOffsetX;
-    const baseY = height * (layout.isLandscape ? 1.04 : 0.99) + layout.recoilY * 0.45;
-    const rot = (layout.isLandscape ? -0.44 : -0.26) + layout.aimPitch;
+    const baseY = height * (layout.isLandscape ? 1.04 : 1.02) + layout.recoilY * 0.45;
+    const rot = (layout.isLandscape ? -0.44 : -0.34) + layout.aimPitch;
 
     const localX = -32 * layout.scale;
     const localY = -172 * layout.scale * layout.foreshortenY;
@@ -2108,363 +2400,368 @@ function fireAkimboPumpguns() {
     }
 }
 
+// ============================================================================
+// 8. TREFFERBERECHNUNG (INCL. FETZIGEM GATLING NAHBEREICHS-SCHREDDER)
+// ============================================================================
 function fireGatlingGun() {
     if (player.isReloading) return;
 
     if (player.ammo <= 0) {
         if (emptyClickCooldown <= 0) {
             audio.playEmptyClick();
-            emptyClickCooldown = 0.28;
-            showWaveBanner('⚠️ LEER! NACHLADEN!', '#ff4757');
+            emptyClickCooldown = 0.25;
         }
+        startManualReload();
         return;
     }
 
     player.ammo--;
     updateAmmoHUD();
 
-    player.fireCooldown = 0.072;
-    player.recoil = 0.35;
-    player.muzzleFlash = 0.85;
-    player.gatlingAngle += 0.95;
-    player.gatlingHeat = Math.min(1, player.gatlingHeat + 0.025);
-    crosshair.spread = 24;
-    screenShake = 4.5;
+    // ~22 Schuss pro Sekunde
+    player.fireCooldown = 0.045;
+    player.recoil = 0.42;
+    player.muzzleFlash = 0.98;
+    player.gatlingAngle += 1.45;
+    player.gatlingHeat = Math.min(1, player.gatlingHeat + 0.045);
+    crosshair.spread = 19 + player.gatlingHeat * 14;
+    screenShake = Math.max(screenShake, 5.5 + player.gatlingHeat * 5.5);
 
-    audio.playGatlingShot();
+    audio.playGatlingShot(player.gatlingHeat);
 
-    const targetX = crosshair.x + (Math.random() - 0.5) * 30;
-    const targetY = crosshair.y + (Math.random() - 0.5) * 24;
-    const muzzle = getGatlingMuzzleScreenPos();
+    const muzzlePos = getGatlingMuzzleScreenPos();
+    if (Math.random() < 0.78) {
+        ejectShell(muzzlePos.x + 22, muzzlePos.y + 34, 1);
+    }
+
+    const jitterX = (Math.random() - 0.5) * (24 + player.gatlingHeat * 14);
+    const jitterY = (Math.random() - 0.5) * (24 + player.gatlingHeat * 14);
+    const tx = crosshair.x + jitterX;
+    const ty = crosshair.y + jitterY;
 
     tracerLines.push({
-        x1: muzzle.x,
-        y1: muzzle.y,
-        x2: targetX,
-        y2: targetY,
-        life: 0.09
+        x1: muzzlePos.x,
+        y1: muzzlePos.y,
+        x2: tx,
+        y2: ty,
+        life: 0.075,
+        hot: player.gatlingHeat > 0.42
     });
 
-    if (Math.random() < 0.45) {
-        ejectShell(width * 0.66, height * 0.88, 1);
-    }
-
-    if (checkBarrelHitAt(targetX, targetY, 26)) return;
-    if (checkBossHitAt(targetX, targetY, 38, 28, 22)) return;
-
-    const sortedZombies = [...zombies].sort((a, b) => b.z - a.z);
-    for (const zmb of sortedZombies) {
-        if (zmb.dead) continue;
-        const proj = project3D(zmb.worldX, zmb.z);
-        const zw = zmb.width * proj.scale;
-        const zh = zmb.height * proj.scale;
-        if (
-            Math.abs(targetX - proj.screenX) <= zw * 0.60 + 22 &&
-            targetY >= proj.groundY - zh - 16 &&
-            targetY <= proj.groundY + 14
-        ) {
-            const isHead = targetY <= proj.groundY - zh * 0.72;
-            damageZombie(zmb, isHead ? 46 : 30, isHead, targetX, targetY);
-            break;
-        }
-    }
-}
-
-function performShotgunHitscan(dmgMultiplier, maxTargets, extraPad) {
-    checkBarrelHitAt(crosshair.x, crosshair.y, extraPad);
-
-    const bossProx = activeBoss ? (0.8 + activeBoss.z * 0.85) : 1.0;
-    checkBossHitAt(
-        crosshair.x,
-        crosshair.y,
-        Math.round(120 * bossProx * dmgMultiplier),
-        Math.round(72 * bossProx * dmgMultiplier),
-        extraPad
-    );
-
-    const sortedZombies = [...zombies].sort((a, b) => b.z - a.z);
-    let hitCount = 0;
-
-    for (const zmb of sortedZombies) {
-        if (zmb.dead) continue;
-        const proj = project3D(zmb.worldX, zmb.z);
-        const zw = zmb.width * proj.scale;
-        const zh = zmb.height * proj.scale;
-
-        if (
-            Math.abs(crosshair.x - proj.screenX) <= zw * 0.58 + extraPad &&
-            crosshair.y >= proj.groundY - zh - 18 &&
-            crosshair.y <= proj.groundY + 16
-        ) {
-            const isHead = crosshair.y <= proj.groundY - zh * 0.72;
-            const prox = 0.72 + zmb.z * 0.95;
-            const dmg = Math.round((isHead ? 130 : 76) * prox * dmgMultiplier);
-            damageZombie(zmb, dmg, isHead, crosshair.x, crosshair.y);
-            hitCount++;
-            if (hitCount >= maxTargets) break;
-        }
-    }
-}
-
-function checkBarrelHitAt(tx, ty, extraPad = 18) {
+    // Fässer sprengen
     for (let i = barrels.length - 1; i >= 0; i--) {
         const b = barrels[i];
         const proj = project3D(b.worldX, b.z);
-        const bw = 44 * proj.scale;
-        const bh = 62 * proj.scale;
-        if (
-            Math.abs(tx - proj.screenX) <= bw * 0.65 + extraPad &&
-            ty >= proj.groundY - bh - extraPad &&
-            ty <= proj.groundY + extraPad
-        ) {
-            explodeBarrel(i);
-            return true;
+        if (Math.hypot(tx - proj.screenX, ty - (proj.groundY - 28 * proj.scale)) <= 32 * proj.scale + 18) {
+            detonateBarrel(i, proj.screenX, proj.groundY - 28 * proj.scale);
+            break;
         }
     }
-    return false;
-}
 
-function explodeBarrel(index) {
-    const barrel = barrels[index];
-    barrels.splice(index, 1);
-    const proj = project3D(barrel.worldX, barrel.z);
-
-    audio.playExplosion();
-    screenShake = 20;
-
-    for (let i = 0; i < 36; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 120 + Math.random() * 320;
-        particles.push({
-            x: proj.screenX,
-            y: proj.groundY - 25 * proj.scale,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 80,
-            size: 6 + Math.random() * 9,
-            color: i % 2 === 0 ? '#ef4444' : '#facc15',
-            life: 0.6
-        });
-    }
-
-    zombies.forEach(zmb => {
-        if (!zmb.dead && Math.abs(zmb.z - barrel.z) < 0.26 && Math.abs(zmb.worldX - barrel.worldX) < 0.8) {
-            const zProj = project3D(zmb.worldX, zmb.z);
-            damageZombie(zmb, 240, true, zProj.screenX, zProj.groundY - 40 * zProj.scale);
-        }
-    });
-
-    if (activeBoss && !activeBoss.dead && Math.abs(activeBoss.z - barrel.z) < 0.28 && Math.abs(activeBoss.worldX - barrel.worldX) < 0.85) {
+    // Endgegner im Nahbereich besonders hart schreddern
+    if (activeBoss && !activeBoss.dead) {
         const bProj = project3D(activeBoss.worldX, activeBoss.z);
-        damageBoss(265, true, bProj.screenX, bProj.groundY - 65 * bProj.scale);
+        const bw = activeBoss.width * bProj.scale;
+        const bh = activeBoss.height * bProj.scale;
+        const dx = Math.abs(tx - bProj.screenX);
+
+        if (dx <= bw * 0.54 + 14 && ty >= bProj.groundY - bh - 12 && ty <= bProj.groundY + 12) {
+            const isHead = ty <= bProj.groundY - bh * 0.72;
+            const closeBonus = activeBoss.z > 0.45
+                ? (1.0 + Math.pow((activeBoss.z - 0.45) / 0.55, 1.35) * 2.1)
+                : 1.0;
+
+            let dmg = Math.round((isHead ? 42 : 28) * closeBonus);
+            if (activeBoss.armored && !isHead) {
+                dmg = Math.round(dmg * 0.55);
+                spawnParticles(tx, ty, '#facc15', 7, 250);
+                if (Math.random() < 0.35) audio.playArmorRicochet();
+            } else {
+                spawnParticles(tx, ty, '#dc2626', activeBoss.z > 0.55 ? 14 : 7, 260);
+            }
+
+            // Kräftiger Knockback auf den Boss bei Nahbeschuss
+            if (activeBoss.z > 0.42) {
+                activeBoss.z = Math.max(0.35, activeBoss.z - 0.0085);
+            }
+
+            crosshair.hitMarker = 0.14;
+            crosshair.hitCrit = isHead;
+            if (Math.random() < 0.45) audio.playHit(isHead);
+            damageBoss(dmg, tx, ty, isHead, activeBoss.z > 0.65);
+        }
+    }
+
+    // Durchschlag (Penetration) auf bis zu 2 dicht hintereinander laufende Zombies + massiver Nahbereichs-Schredder
+    const sorted = [...zombies].filter(z => !z.dead).sort((a, b) => b.z - a.z);
+    let piercedCount = 0;
+
+    for (let i = 0; i < sorted.length; i++) {
+        const zmb = sorted[i];
+        const proj = project3D(zmb.worldX, zmb.z);
+        const zw = zmb.width * proj.scale;
+        const zh = zmb.height * proj.scale;
+
+        if (Math.abs(tx - proj.screenX) <= zw * 0.54 + 16 && ty >= proj.groundY - zh - 10 && ty <= proj.groundY + 12) {
+            const isHead = ty <= proj.groundY - zh * 0.72;
+            const isCloseRange = zmb.z > 0.45;
+            const closeShredMult = isCloseRange
+                ? (1.0 + Math.pow((zmb.z - 0.45) / 0.55, 1.3) * 2.2)
+                : 1.0;
+
+            const baseDmg = isHead ? 46 : 30;
+            const dmg = Math.round(baseDmg * closeShredMult * (piercedCount === 0 ? 1.0 : 0.72));
+
+            // Sichtbarer Knockback (stößt Zombies im Kugelhagel zurück)
+            zmb.z = Math.max(0.06, zmb.z - (isCloseRange ? 0.036 : 0.022));
+            zmb.worldX += (Math.random() - 0.5) * 0.06;
+
+            crosshair.hitMarker = 0.14;
+            crosshair.hitCrit = isHead || isCloseRange;
+            if (Math.random() < 0.45) audio.playHit(isHead);
+
+            damageZombie(zmb, dmg, tx, ty, isHead, isCloseRange);
+
+            piercedCount++;
+            if (piercedCount >= 2) break;
+        }
+    }
+
+    if (player.ammo === 0) {
+        setTimeout(() => {
+            if (gameState === STATE.PLAYING && player.weapon === 'gatling' && player.ammo === 0) {
+                startManualReload();
+            }
+        }, 160);
     }
 }
 
-function damageZombie(zmb, dmg, isHeadshot, hitX, hitY) {
-    if (zmb.dead) return;
+function performShotgunHitscan(dmgMult, maxTargets, spreadRadius) {
+    let hitAny = false;
 
-    let finalDmg = dmg;
-    if (zmb.isBrute && !isHeadshot) {
-        finalDmg = Math.max(12, Math.round(dmg * 0.45));
-        audio.playArmorRicochet();
+    for (let i = barrels.length - 1; i >= 0; i--) {
+        const b = barrels[i];
+        const proj = project3D(b.worldX, b.z);
+        const by = proj.groundY - 28 * proj.scale;
+        const rad = 34 * proj.scale + spreadRadius;
+        if (Math.hypot(crosshair.x - proj.screenX, crosshair.y - by) <= rad) {
+            detonateBarrel(i, proj.screenX, by);
+            hitAny = true;
+            break;
+        }
+    }
+
+    if (activeBoss && !activeBoss.dead) {
+        const bProj = project3D(activeBoss.worldX, activeBoss.z);
+        const bw = activeBoss.width * bProj.scale;
+        const bh = activeBoss.height * bProj.scale;
+        const dx = Math.abs(crosshair.x - bProj.screenX);
+
+        if (dx <= bw * 0.52 + spreadRadius && crosshair.y >= bProj.groundY - bh - 16 && crosshair.y <= bProj.groundY + 14) {
+            const isHead = crosshair.y <= bProj.groundY - bh * 0.72;
+            const falloff = Math.max(0.55, 1.25 - activeBoss.z * 0.35);
+            let dmg = Math.round((isHead ? 115 : 76) * falloff * dmgMult);
+
+            if (activeBoss.armored && !isHead) {
+                dmg = Math.round(dmg * 0.48);
+                audio.playArmorRicochet();
+                spawnParticles(crosshair.x, crosshair.y, '#facc15', 14, 290);
+                spawnFloatingText(crosshair.x, crosshair.y - 16, '🛡️ PANZERUNG!', '#94a3b8');
+            } else {
+                audio.playHit(isHead);
+                spawnParticles(crosshair.x, crosshair.y, '#dc2626', 16, 260);
+            }
+
+            crosshair.hitMarker = 0.22;
+            crosshair.hitCrit = isHead;
+            damageBoss(dmg, crosshair.x, crosshair.y, isHead, false);
+            hitAny = true;
+        }
+    }
+
+    const sorted = [...zombies].filter(z => !z.dead).sort((a, b) => b.z - a.z);
+    let hitsCount = 0;
+
+    for (let i = 0; i < sorted.length; i++) {
+        const zmb = sorted[i];
+        const proj = project3D(zmb.worldX, zmb.z);
+        const zw = zmb.width * proj.scale;
+        const zh = zmb.height * proj.scale;
+        const dx = Math.abs(crosshair.x - proj.screenX);
+
+        if (dx <= zw * 0.52 + spreadRadius && crosshair.y >= proj.groundY - zh - 14 && crosshair.y <= proj.groundY + 14) {
+            const isHead = crosshair.y <= proj.groundY - zh * 0.72;
+            const distBonus = Math.max(0.5, 1.35 - zmb.z * 0.45);
+            const rawDmg = (isHead ? 135 : 85) * distBonus * dmgMult;
+            const finalDmg = Math.round(rawDmg * (hitsCount === 0 ? 1.0 : 0.65));
+
+            zmb.z = Math.max(0.06, zmb.z - 0.055 * dmgMult);
+            damageZombie(zmb, finalDmg, proj.screenX, proj.groundY - zh * (isHead ? 0.86 : 0.55), isHead, false);
+            hitsCount++;
+            hitAny = true;
+
+            if (hitsCount >= maxTargets) break;
+        }
+    }
+
+    if (hitAny) {
+        crosshair.hitMarker = 0.22;
+    }
+}
+
+function damageBoss(dmg, hitX, hitY, isHead, isShredder = false) {
+    if (!activeBoss || activeBoss.dead) return;
+    activeBoss.hp -= dmg;
+    activeBoss.hitFlash = 0.12;
+    updateBossHUD();
+
+    if (isHead) {
+        spawnFloatingText(hitX, hitY - 22, `💥 HEADSHOT -${dmg}`, '#facc15');
+    } else if (isShredder) {
+        spawnFloatingText(hitX, hitY - 14, `🔥 SCHREDDER -${dmg}`, '#fb923c');
     } else {
-        audio.playHit(isHeadshot);
+        spawnFloatingText(hitX, hitY - 14, `-${dmg}`, '#ff6b81');
     }
 
-    zmb.hp -= finalDmg;
-    zmb.hitFlash = 0.12;
-    zmb.z = Math.max(0.06, zmb.z - (isHeadshot ? 0.045 : 0.022));
+    if (activeBoss.hp <= 0) {
+        activeBoss.hp = 0;
+        activeBoss.dead = true;
+        activeBoss.deathAnim = 0;
+        bossProjectiles = [];
+        kills++;
+        killsDisplay.textContent = kills;
 
-    crosshair.hitMarker = 0.16;
-    crosshair.hitCrit = isHeadshot;
+        const earned = addScore(activeBoss.bonusPoints);
+        player.hp = Math.min(player.maxHp, player.hp + 25);
+        updateHpHUD();
 
-    for (let i = 0; i < (isHeadshot ? 12 : 7); i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 80 + Math.random() * 190;
-        particles.push({
-            x: hitX,
-            y: hitY,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 40,
-            size: 3 + Math.random() * 4,
-            color: isHeadshot ? '#ef4444' : '#7f1d1d',
-            life: 0.38
-        });
+        const maxCap = WEAPONS[player.weapon].maxAmmo;
+        player.ammo = maxCap;
+        player.isReloading = false;
+        updateAmmoHUD();
+
+        audio.playExplosion();
+        screenShake = 26;
+        const bProj = project3D(activeBoss.worldX, activeBoss.z);
+        spawnParticles(bProj.screenX, bProj.groundY - 90 * bProj.scale, '#ef4444', 36, 400);
+        spawnParticles(bProj.screenX, bProj.groundY - 90 * bProj.scale, '#facc15', 22, 340);
+
+        showWaveBanner(`🏆 BOSS BESIEGT +${earned}`, '#22c55e');
+        spawnFloatingText(bProj.screenX, bProj.groundY - 130 * bProj.scale, `🏆 +${earned} PKT • +25 HP`, '#22c55e');
+        updateBossHUD();
+    }
+}
+
+function destroyBossProjectile(idx, px, py) {
+    bossProjectiles.splice(idx, 1);
+    audio.playHit(true);
+    spawnParticles(px, py, '#22c55e', 12, 220);
+    const pts = addScore(50);
+    spawnFloatingText(px, py - 10, `🛡️ ABGEWEHRT +${pts}`, '#38bdf8');
+}
+
+function damageZombie(zmb, dmg, hitX, hitY, isHead, isShredder = false) {
+    if (zmb.dead) return;
+    zmb.hp -= dmg;
+    zmb.hitFlash = 0.14;
+    crosshair.hitCrit = isHead || isShredder;
+
+    if (!isShredder) {
+        audio.playHit(isHead);
     }
 
-    spawnFloatingText(
-        hitX,
-        hitY - 14,
-        isHeadshot ? `HEADSHOT! -${finalDmg}` : `-${finalDmg}`,
-        isHeadshot ? '#facc15' : '#f8fafc'
-    );
+    const bloodCount = isShredder ? 18 : (isHead ? 15 : 8);
+    spawnParticles(hitX, hitY, '#dc2626', bloodCount, isShredder ? 310 : (isHead ? 260 : 180));
+    if (isShredder) {
+        spawnParticles(hitX, hitY, '#facc15', 5, 240);
+    }
 
     if (zmb.hp <= 0) {
         zmb.dead = true;
         zmb.deathAnim = 0;
         kills++;
-        const basePts = (zmb.isBrute ? 220 : 100) + (isHeadshot ? 50 : 0);
-        addScore(basePts);
         killsDisplay.textContent = kills;
+
+        const basePts = (zmb.isBrute ? 250 : 100) + (isHead ? 75 : 0);
+        const earned = addScore(basePts);
+
+        const label = isHead
+            ? `💀 HEADSHOT +${earned}`
+            : (isShredder ? `🔥 ZERFETZT +${earned}` : `+${earned}`);
+        spawnFloatingText(hitX, hitY - 10, label, isHead ? '#facc15' : (isShredder ? '#fb923c' : '#f8fafc'));
+    } else if (isHead) {
+        spawnFloatingText(hitX, hitY - 10, 'KRITISCH!', '#facc15');
+    } else if (isShredder && Math.random() < 0.35) {
+        spawnFloatingText(hitX, hitY - 10, `-${dmg}`, '#fb923c');
     }
 }
 
-// ============================================================================
-// 8. BOSS-TREFFER, PROJEKTIL-ABWEHR & BOSS-BELOHNUNG
-// ============================================================================
-function checkBossHitAt(tx, ty, headDmg, bodyDmg, extraPad = 20) {
-    if (!activeBoss || activeBoss.dead) return false;
-    const proj = project3D(activeBoss.worldX, activeBoss.z);
-    const bw = activeBoss.width * proj.scale;
-    const bh = activeBoss.height * proj.scale;
+function detonateBarrel(barrelIndex, bx, by) {
+    const barrel = barrels[barrelIndex];
+    barrels.splice(barrelIndex, 1);
 
-    if (
-        Math.abs(tx - proj.screenX) <= bw * 0.60 + extraPad &&
-        ty >= proj.groundY - bh - 18 &&
-        ty <= proj.groundY + 14
-    ) {
-        const isHeadshot = ty <= proj.groundY - bh * 0.72;
-        damageBoss(isHeadshot ? headDmg : bodyDmg, isHeadshot, tx, ty);
-        return true;
-    }
-    return false;
-}
-
-function damageBoss(dmg, isHeadshot, hitX, hitY) {
-    if (!activeBoss || activeBoss.dead) return;
-
-    let finalDmg = dmg;
-    let isArmorDeflect = false;
-
-    if (activeBoss.armored && !isHeadshot) {
-        finalDmg = Math.max(8, Math.round(dmg * 0.36));
-        isArmorDeflect = true;
-        audio.playArmorRicochet();
-    } else {
-        audio.playHit(isHeadshot);
-    }
-
-    activeBoss.hp -= finalDmg;
-    activeBoss.hitFlash = 0.14;
-    activeBoss.z = Math.max(0.10, activeBoss.z - (isHeadshot ? 0.015 : 0.006));
-
-    crosshair.hitMarker = 0.18;
-    crosshair.hitCrit = isHeadshot && !isArmorDeflect;
-
-    for (let i = 0; i < (isHeadshot ? 14 : 8); i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 90 + Math.random() * 210;
-        particles.push({
-            x: hitX,
-            y: hitY,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 50,
-            size: 3.5 + Math.random() * 4.5,
-            color: isArmorDeflect ? '#facc15' : (isHeadshot ? '#ff4757' : '#881337'),
-            life: 0.42
-        });
-    }
-
-    if (isArmorDeflect) {
-        spawnFloatingText(hitX, hitY - 16, `🛡️ RÜSTUNG! -${finalDmg}`, '#94a3b8');
-    } else {
-        spawnFloatingText(
-            hitX,
-            hitY - 18,
-            isHeadshot ? `💀 KRIT! -${finalDmg}` : `-${finalDmg}`,
-            isHeadshot ? '#ff4757' : '#facc15'
-        );
-    }
-
-    updateBossHUD();
-
-    if (activeBoss.hp <= 0) {
-        defeatBoss();
-    }
-}
-
-function defeatBoss() {
-    if (!activeBoss || activeBoss.dead) return;
-    activeBoss.dead = true;
-    activeBoss.deathAnim = 0;
-
-    const proj = project3D(activeBoss.worldX, activeBoss.z);
-    const centerY = proj.groundY - (activeBoss.height * proj.scale) * 0.5;
-
-    bossProjectiles = [];
     audio.playExplosion();
-    setTimeout(() => audio.playBonusPickup(), 260);
-    screenShake = 26;
+    screenShake = 22;
+    spawnParticles(bx, by, '#f97316', 28, 380);
+    spawnParticles(bx, by, '#facc15', 18, 300);
 
-    for (let i = 0; i < 60; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 140 + Math.random() * 420;
-        particles.push({
-            x: proj.screenX + (Math.random() - 0.5) * 50,
-            y: centerY + (Math.random() - 0.5) * 60,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 120,
-            size: 6 + Math.random() * 10,
-            color: i % 3 === 0 ? '#ff2e43' : (i % 3 === 1 ? '#facc15' : '#7f1d1d'),
-            life: 0.85
-        });
+    let chainKills = 0;
+    zombies.forEach(zmb => {
+        if (zmb.dead) return;
+        const dist = Math.hypot(zmb.worldX - barrel.worldX, (zmb.z - barrel.z) * 2.2);
+        if (dist < 0.72) {
+            const p = project3D(zmb.worldX, zmb.z);
+            damageZombie(zmb, 240, p.screenX, p.groundY - 50 * p.scale, false, true);
+            if (zmb.dead) chainKills++;
+        }
+    });
+
+    if (activeBoss && !activeBoss.dead) {
+        const bDist = Math.hypot(activeBoss.worldX - barrel.worldX, (activeBoss.z - barrel.z) * 2.2);
+        if (bDist < 0.82) {
+            const bp = project3D(activeBoss.worldX, activeBoss.z);
+            damageBoss(220, bp.screenX, bp.groundY - 80 * bp.scale, false, true);
+        }
     }
 
-    const baseBonus = activeBoss.bonusPoints + (wave - 1) * 400;
-    const totalBonus = addScore(baseBonus);
-    kills++;
-    killsDisplay.textContent = kills;
-
-    player.ammo = WEAPONS[player.weapon].maxAmmo;
-    player.isReloading = false;
-    updateAmmoHUD();
-
-    player.hp = Math.min(player.maxHp, player.hp + 25);
-    updateHpHUD();
-
-    showWaveBanner(`🏆 BOSS BESIEGT! +${totalBonus}`, '#22c55e');
-    spawnFloatingText(proj.screenX, centerY - 26, `🏆 +${totalBonus} PKT`, '#22c55e');
-    updateBossHUD();
-}
-
-function destroyBossProjectile(index, px, py) {
-    bossProjectiles.splice(index, 1);
-    audio.playHit(true);
-    const earned = addScore(75);
-
-    for (let i = 0; i < 14; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 80 + Math.random() * 180;
-        particles.push({
-            x: px,
-            y: py,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            size: 4 + Math.random() * 4,
-            color: '#22c55e',
-            life: 0.35
-        });
-    }
-    spawnFloatingText(px, py - 15, `+${earned}`, '#22c55e');
+    const pts = addScore(150 + chainKills * 80);
+    spawnFloatingText(bx, by - 20, `💥 BOOM! +${pts}`, '#f97316');
 }
 
 function ejectShell(x, y, dir) {
     ejectedShells.push({
         x,
         y,
-        vx: dir * (110 + Math.random() * 80),
-        vy: -175 - Math.random() * 65,
+        vx: dir * (110 + Math.random() * 85),
+        vy: -220 - Math.random() * 110,
         rot: Math.random() * Math.PI,
-        vRot: dir * (12 + Math.random() * 8),
-        life: 0.8
+        vRot: dir * (10 + Math.random() * 8),
+        life: 0.75
     });
 }
 
+function spawnParticles(x, y, color, count, maxSpeed) {
+    for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 40 + Math.random() * maxSpeed;
+        particles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 60,
+            color,
+            size: 2.5 + Math.random() * 4,
+            life: 0.35 + Math.random() * 0.35
+        });
+    }
+}
+
 function spawnFloatingText(x, y, text, color) {
-    floatingTexts.push({ x, y, text, color, life: 0.85 });
+    floatingTexts.push({ x, y, text, color, life: 0.9 });
 }
 
 // ============================================================================
-// 9. ZWEI-DAUMEN-STEUERUNG (HOCH-EMPFINDLICHES TRACKPAD LINKS + FEUER RECHTS)
+// 9. RELATIVES DAUMEN-TRACKPAD IM HOCH- & QUERFORMAT + DESKTOP-MAUS
 // ============================================================================
 function clampCrosshair() {
     crosshair.x = Math.max(18, Math.min(width - 18, crosshair.x));
@@ -2475,17 +2772,25 @@ canvas.addEventListener('touchstart', (e) => {
     if (gameState !== STATE.PLAYING) return;
     e.preventDefault();
 
+    const isPortraitScreen = height > width;
+
     for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
-        if (t.clientX <= width * 0.55 && aimPad.activeTouchId === null) {
-            aimPad.activeTouchId = t.identifier;
-            aimPad.lastX = t.clientX;
-            aimPad.lastY = t.clientY;
+        if (isPortraitScreen) {
+            // Im Hochformat dient die gesamte Spielfläche oberhalb der unteren Button-Leiste
+            // als relatives Touchpad: Fadenkreuz springt NICHT unter den Finger!
+            if (aimPad.activeTouchId === null && t.clientY <= height - 76) {
+                aimPad.activeTouchId = t.identifier;
+                aimPad.lastX = t.clientX;
+                aimPad.lastY = t.clientY;
+            }
         } else {
-            crosshair.x = t.clientX;
-            crosshair.y = t.clientY - 75;
-            clampCrosshair();
-            fireCurrentWeapon();
+            // Im Querformat bleibt das bewährte Zwei-Daumen-Layout (linkes Trackpad) aktiv
+            if (t.clientX <= width * 0.56 && aimPad.activeTouchId === null) {
+                aimPad.activeTouchId = t.identifier;
+                aimPad.lastX = t.clientX;
+                aimPad.lastY = t.clientY;
+            }
         }
     }
 }, { passive: false });
@@ -2502,7 +2807,7 @@ canvas.addEventListener('touchmove', (e) => {
             aimPad.lastX = t.clientX;
             aimPad.lastY = t.clientY;
 
-            // 2.6x horizontale & 2.3x vertikale Empfindlichkeit für mühelose Schwenks
+            // Identische hohe Empfindlichkeit (2.6x / 2.3x) in Hoch- und Querformat
             crosshair.x += dx * AIM_SENSITIVITY_X;
             crosshair.y += dy * AIM_SENSITIVITY_Y;
             clampCrosshair();
@@ -2527,6 +2832,7 @@ canvas.addEventListener('touchcancel', (e) => {
     }
 });
 
+// Desktop-Maussteuerung: direkte Mausbewegung + Linksklick/Halten zum Feuern + Rechtsklick zum Nachladen
 canvas.addEventListener('mousemove', (e) => {
     if (gameState !== STATE.PLAYING) return;
     crosshair.x = e.clientX;
@@ -2536,16 +2842,29 @@ canvas.addEventListener('mousemove', (e) => {
 
 canvas.addEventListener('mousedown', (e) => {
     if (gameState !== STATE.PLAYING) return;
-    crosshair.x = e.clientX;
-    crosshair.y = e.clientY;
-    clampCrosshair();
-    isFiringHeld = true;
-    fireCurrentWeapon();
+    if (e.button === 2) {
+        e.preventDefault();
+        startManualReload();
+        return;
+    }
+    if (e.button === 0) {
+        crosshair.x = e.clientX;
+        crosshair.y = e.clientY;
+        clampCrosshair();
+        isFiringHeld = true;
+        fireCurrentWeapon();
+    }
 });
 
-window.addEventListener('mouseup', () => {
-    isFiringHeld = false;
-    fireBtn.classList.remove('firing');
+canvas.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+});
+
+window.addEventListener('mouseup', (e) => {
+    if (e.button === 0) {
+        isFiringHeld = false;
+        fireBtn.classList.remove('firing');
+    }
 });
 
 fireBtn.addEventListener('touchstart', (e) => {
@@ -2635,6 +2954,7 @@ function bindButtonTap(btn, fn) {
 bindButtonTap(document.getElementById('startBtn'), startGame);
 bindButtonTap(document.getElementById('restartBtn'), startGame);
 bindButtonTap(document.getElementById('resumeBtn'), resumeGame);
+bindButtonTap(orientToggleBtn, toggleOrientationMode);
 bindButtonTap(fullscreenBtn, toggleFullscreenMode);
 
 bindButtonTap(document.getElementById('pauseBtn'), () => {
@@ -2652,7 +2972,7 @@ bindButtonTap(muteBtn, () => {
 // 10. SPIELABLAUF, WELLEN & ENDGEGNER-SPAWNING
 // ============================================================================
 function startGame() {
-    enterFullscreenAndLandscape();
+    enterFullscreenWithSelectedOrientation();
 
     const diffCfg = getDiffConfig();
 
@@ -2703,6 +3023,8 @@ function startGame() {
     floatingTexts = [];
 
     resizeCanvas();
+    crosshair.x = width * 0.5;
+    crosshair.y = height * 0.45;
 
     embers = [];
     for (let i = 0; i < 24; i++) {
@@ -2977,7 +3299,7 @@ function update(dt) {
     crateSpawnTimer -= dt;
     if (crateSpawnTimer <= 0) {
         if (weaponCrates.length === 0) spawnWeaponCrate();
-        crateSpawnTimer = 11 + Math.random() * 4;
+        crateSpawnTimer = 10 + Math.random() * 4;
     }
 
     for (let i = weaponCrates.length - 1; i >= 0; i--) {
@@ -3179,23 +3501,30 @@ function draw() {
         else drawHorrorZombie(item.obj);
     });
 
+    // Glühende Leuchtspur-Salven der Gatling Gun
     tracerLines.forEach(tr => {
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
-        ctx.lineWidth = 3;
+        ctx.save();
+        ctx.strokeStyle = tr.hot ? 'rgba(249, 115, 22, 0.94)' : 'rgba(250, 204, 21, 0.92)';
+        ctx.lineWidth = tr.hot ? 4.8 : 3.4;
         ctx.beginPath();
         ctx.moveTo(tr.x1, tr.y1);
         ctx.lineTo(tr.x2, tr.y2);
         ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
     });
 
     ejectedShells.forEach(s => {
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.rotate(s.rot);
-        ctx.fillStyle = '#dc2626';
-        ctx.fillRect(-5, -10, 10, 14);
-        ctx.fillStyle = '#eab308';
-        ctx.fillRect(-5, 4, 10, 5);
+        ctx.fillStyle = player.weapon === 'gatling' ? '#eab308' : '#dc2626';
+        ctx.fillRect(-4, -9, 8, 13);
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(-4, 4, 8, 4);
         ctx.restore();
     });
 
@@ -3212,7 +3541,7 @@ function draw() {
 
     floatingTexts.forEach(ft => {
         ctx.globalAlpha = Math.min(1, ft.life * 1.4);
-        ctx.font = '800 15px Inter, sans-serif';
+        ctx.font = '800 14px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.strokeStyle = '#090a0f';
         ctx.lineWidth = 4;
@@ -3228,7 +3557,8 @@ function draw() {
 }
 
 function drawStreetEnvironment() {
-    const horizonY = height * 0.34;
+    const isPort = height > width;
+    const horizonY = height * (isPort ? 0.36 : 0.34);
     const isRage = wave >= 4 || selectedDifficulty >= 4 || (activeBoss && !activeBoss.dead);
 
     const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
@@ -3266,12 +3596,11 @@ function drawStreetEnvironment() {
     ctx.closePath();
     ctx.fill();
 
-    // Entwickler-Graffiti "MICHAEL WILLERT" an der Häuserwand
     ctx.save();
     ctx.translate(width * 0.08, horizonY * 0.72);
     ctx.rotate(-0.10);
-    ctx.font = '13px "Black Ops One", sans-serif';
-    ctx.fillStyle = 'rgba(250, 204, 21, 0.48)';
+    ctx.font = '900 12px -apple-system, BlinkMacSystemFont, sans-serif';
+    ctx.fillStyle = 'rgba(250, 204, 21, 0.46)';
     ctx.fillText('MICHAEL WILLERT', 0, 0);
     ctx.restore();
 
@@ -3346,7 +3675,7 @@ function drawBarrel(b) {
     ctx.fillRect(-w * 0.5, -h * 0.62, w, h * 0.18);
 
     ctx.fillStyle = '#090a0f';
-    ctx.font = `800 ${Math.max(9, Math.round(13 * proj.scale))}px Inter, sans-serif`;
+    ctx.font = `800 ${Math.max(9, Math.round(13 * proj.scale))}px sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('☣', 0, -h * 0.48);
 
@@ -3697,23 +4026,23 @@ function drawFirstPersonWeapon() {
     const layout = getWeaponPerspectiveLayout();
 
     if (player.weapon === 'akimbo') {
-        const leftX = width * (layout.isLandscape ? 0.34 : 0.32) + layout.aimOffsetX * 0.72;
-        const rightX = width * (layout.isLandscape ? 0.66 : 0.68) + layout.aimOffsetX * 0.72;
-        const baseY = height * (layout.isLandscape ? 1.05 : 1.00) + layout.recoilY;
-        const baseTilt = layout.isLandscape ? 0.44 : 0.28;
+        const leftX = width * (layout.isLandscape ? 0.34 : 0.30) + layout.aimOffsetX * 0.72;
+        const rightX = width * (layout.isLandscape ? 0.66 : 0.70) + layout.aimOffsetX * 0.72;
+        const baseY = height * (layout.isLandscape ? 1.05 : 1.02) + layout.recoilY;
+        const baseTilt = layout.isLandscape ? 0.44 : 0.34;
 
         drawSinglePumpgunModel(leftX, baseY, -baseTilt + layout.recoilRot + layout.aimPitch, true, layout);
         drawSinglePumpgunModel(rightX, baseY, baseTilt - layout.recoilRot - layout.aimPitch, false, layout);
     } else if (player.weapon === 'gatling') {
         const baseX = width * (layout.isLandscape ? 0.58 : 0.62) + layout.aimOffsetX;
-        const baseY = height * (layout.isLandscape ? 1.04 : 0.99) + layout.recoilY * 0.45;
-        const rot = (layout.isLandscape ? -0.44 : -0.26) + layout.aimPitch;
+        const baseY = height * (layout.isLandscape ? 1.04 : 1.02) + layout.recoilY * 0.45;
+        const rot = (layout.isLandscape ? -0.44 : -0.34) + layout.aimPitch;
 
         drawGatlingModel(baseX, baseY, rot, layout);
     } else {
         const baseX = width * (layout.isLandscape ? 0.58 : 0.62) + layout.aimOffsetX;
-        const baseY = height * (layout.isLandscape ? 1.05 : 1.00) + layout.recoilY;
-        const rot = (layout.isLandscape ? -0.44 : -0.24) + layout.recoilRot + layout.aimPitch;
+        const baseY = height * (layout.isLandscape ? 1.05 : 1.02) + layout.recoilY;
+        const rot = (layout.isLandscape ? -0.44 : -0.32) + layout.recoilRot + layout.aimPitch;
 
         drawSinglePumpgunModel(baseX, baseY, rot, false, layout);
     }
@@ -3826,10 +4155,19 @@ function drawGatlingModel(baseX, baseY, tiltAngle, layout) {
     ctx.scale(layout.scale, layout.scale * layout.foreshortenY);
 
     if (player.muzzleFlash > 0) {
-        ctx.fillStyle = 'rgba(250, 204, 21, 0.72)';
+        ctx.save();
+        ctx.translate(-32, -188);
+        ctx.globalAlpha = player.muzzleFlash;
+        const gFlash = ctx.createRadialGradient(0, 0, 4, 0, 0, 82);
+        gFlash.addColorStop(0, '#ffffff');
+        gFlash.addColorStop(0.28, '#fef08a');
+        gFlash.addColorStop(0.62, 'rgba(249, 115, 22, 0.88)');
+        gFlash.addColorStop(1, 'transparent');
+        ctx.fillStyle = gFlash;
         ctx.beginPath();
-        ctx.arc(-32, -184, 52, 0, Math.PI * 2);
+        ctx.arc(0, 0, 82, 0, Math.PI * 2);
         ctx.fill();
+        ctx.restore();
     }
 
     const spin = Math.sin(player.gatlingAngle) * 5;
@@ -3841,8 +4179,8 @@ function drawGatlingModel(baseX, baseY, tiltAngle, layout) {
         ctx.strokeRect(bx - 34, -182, 8, 114);
     });
 
-    if (player.gatlingHeat > 0.15) {
-        ctx.fillStyle = `rgba(239, 68, 68, ${player.gatlingHeat * 0.55})`;
+    if (player.gatlingHeat > 0.12) {
+        ctx.fillStyle = `rgba(239, 68, 68, ${player.gatlingHeat * 0.68})`;
         ctx.fillRect(-50, -182, 32, 98);
     }
 
@@ -3936,6 +4274,7 @@ function gameLoop(timestamp) {
 
 window.addEventListener('load', () => {
     resizeCanvas();
+    selectOrientationMode(window.innerHeight > window.innerWidth ? 'portrait' : 'landscape', false);
     selectDifficultyLevel(2);
     updateAmmoHUD();
     updateFullscreenButtonUI();
